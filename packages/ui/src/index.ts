@@ -43,3 +43,11 @@ export {
   CategoryScoreBar,
   type CategoryScoreBarProps,
 } from "./components/CategoryScoreBar/CategoryScoreBar";
+export {
+  CopyButton,
+  type CopyButtonProps,
+} from "./components/CopyButton/CopyButton";
+export {
+  CodeBlock,
+  type CodeBlockProps,
+} from "./components/CodeBlock/CodeBlock";
