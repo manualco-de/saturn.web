@@ -10,3 +10,7 @@ export {
   type SpinnerProps,
   type SpinnerSize,
 } from "./components/Spinner/Spinner";
+export {
+  TextField,
+  type TextFieldProps,
+} from "./components/TextField/TextField";
