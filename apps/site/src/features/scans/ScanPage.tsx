@@ -2,6 +2,7 @@ import { Alert, PageHeader, Spinner } from "@saturn/ui";
 import { Link, useParams } from "react-router-dom";
 import { ApiError } from "../../api/errors";
 import { isScanActive, useScan } from "./hooks";
+import { ScanReport } from "./components/ScanReport";
 import { ScanScore } from "./ScanScore";
 
 export function ScanPage() {
@@ -46,12 +47,12 @@ export function ScanPage() {
           {scan.error}
         </Alert>
       )}
-      {scan.status === "completed" && (
-        <>
+      {scan.status === "completed" &&
+        (scan.report ? (
+          <ScanReport report={scan.report} />
+        ) : (
           <ScanScore scan={scan} size="lg" />
-          {/* The Reporting feature renders the full report here. */}
-        </>
-      )}
+        ))}
     </main>
   );
 }

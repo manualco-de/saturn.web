@@ -87,7 +87,7 @@ describe("TargetScans", () => {
     expect(rows[1]).toHaveTextContent("18/12/2026");
     expect(rows[1]).toHaveTextContent("Completed");
     expect(
-      screen.getByRole("img", { name: "Grade B, 82 out of 100" }),
+      screen.getByRole("img", { name: "Grade F, 42 out of 100" }),
     ).toBeInTheDocument();
     expect(rows[2]).toHaveTextContent("Failed");
     expect(screen.getAllByRole("link")).toHaveLength(2);
