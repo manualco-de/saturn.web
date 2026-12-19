@@ -1,13 +1,17 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
-const jsdomProject = (name: string, root: string) => ({
+const jsdomProject = (
+  name: string,
+  root: string,
+  extraSetupFiles: string[] = [],
+) => ({
   plugins: [react()],
   test: {
     name,
     root,
     environment: "jsdom",
-    setupFiles: ["../../vitest.setup.ts"],
+    setupFiles: ["../../vitest.setup.ts", ...extraSetupFiles],
   },
 });
 
@@ -15,7 +19,7 @@ export default defineConfig({
   test: {
     projects: [
       jsdomProject("ui", "packages/ui"),
-      jsdomProject("site", "apps/site"),
+      jsdomProject("site", "apps/site", ["src/test/setup.ts"]),
     ],
   },
 });

@@ -27,4 +27,22 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    files: ["apps/site/src/**/*.{ts,tsx}"],
+    ignores: ["apps/site/src/api/client.ts"],
+    rules: {
+      "no-restricted-globals": [
+        "error",
+        { name: "fetch", message: "Use the API client in src/api/client.ts." },
+      ],
+      "no-restricted-properties": [
+        "error",
+        {
+          object: "window",
+          property: "fetch",
+          message: "Use the API client in src/api/client.ts.",
+        },
+      ],
+    },
+  },
 );
