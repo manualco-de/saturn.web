@@ -31,7 +31,7 @@ export function RequireAuth() {
       nav={
         <>
           <Link to="/targets">Targets</Link>
-          {user.is_admin && <Link to="/admin">Admin</Link>}
+          {user.is_admin && <Link to="/admin/checks">Admin</Link>}
         </>
       }
       userSlot={
