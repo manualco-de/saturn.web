@@ -1,5 +1,8 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "outDir": "../../node_modules/.cache/tsc/ui" },
-  "include": ["src"]
+  "compilerOptions": {
+    "outDir": "../../node_modules/.cache/tsc/ui",
+    "types": ["vite/client", "@testing-library/jest-dom/vitest"]
+  },
+  "include": ["src", ".storybook"]
 }

@@ -3,3 +3,4 @@ dist
 package-lock.json
 *.tsbuildinfo
 apps/site/src/api/schema.d.ts
+storybook-static

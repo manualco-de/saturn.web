@@ -26,3 +26,4 @@ dev:
 
 build:
 	npm run build --workspace site
+	npm run build-storybook --workspace @saturn/ui
