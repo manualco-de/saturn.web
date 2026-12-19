@@ -20,3 +20,8 @@ export {
   type AlertProps,
   type AlertTone,
 } from "./components/Alert/Alert";
+export { AppShell, type AppShellProps } from "./components/AppShell/AppShell";
+export {
+  PageHeader,
+  type PageHeaderProps,
+} from "./components/PageHeader/PageHeader";
