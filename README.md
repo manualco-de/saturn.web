@@ -1,3 +1,29 @@
 # saturn.web
 
 Part of Project Saturn. See the workspace `brain/` folder for the design.
+
+## Setup
+
+Requires Node 24 (`nvm use`).
+
+```
+make install
+```
+
+## Make targets
+
+| Target         | What it does                          |
+| -------------- | ------------------------------------- |
+| `make install` | `npm ci`                              |
+| `make format`  | Format every file with Prettier       |
+| `make lint`    | ESLint and `prettier --check`         |
+| `make types`   | `tsc -b` across all packages          |
+| `make test`    | Vitest for all packages               |
+| `make check`   | lint, types, test                     |
+| `make dev`     | Start the Vite dev server             |
+| `make build`   | Build `apps/site` to `apps/site/dist` |
+
+## Layout
+
+- `packages/ui` (`@saturn/ui`): the design system; presentational components only.
+- `apps/site`: the Vite + React site.
