@@ -1,4 +1,6 @@
 import { Navigate, type RouteObject } from "react-router-dom";
+import { ChecklistPage } from "./features/admin/ChecklistPage";
+import { RequireAdmin } from "./features/admin/RequireAdmin";
 import { LoginPage } from "./features/auth/LoginPage";
 import { RequireAuth } from "./features/auth/RequireAuth";
 import { SignUpPage } from "./features/auth/SignUpPage";
@@ -12,6 +14,12 @@ export const routes: RouteObject[] = [
   { path: "/verify-email", element: <VerifyEmailPage /> },
   {
     element: <RequireAuth />,
-    children: [{ path: "/targets", element: <TargetsPage /> }],
+    children: [
+      { path: "/targets", element: <TargetsPage /> },
+      {
+        element: <RequireAdmin />,
+        children: [{ path: "/admin/checks", element: <ChecklistPage /> }],
+      },
+    ],
   },
 ];
