@@ -20,6 +20,13 @@ export default defineConfig({
     projects: [
       jsdomProject("ui", "packages/ui"),
       jsdomProject("site", "apps/site", ["src/test/setup.ts"]),
+      {
+        test: {
+          name: "tools",
+          environment: "node",
+          include: ["*.test.ts"],
+        },
+      },
     ],
   },
 });

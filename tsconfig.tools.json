@@ -4,5 +4,5 @@
     "outDir": "node_modules/.cache/tsc/tools",
     "types": ["node"]
   },
-  "include": ["vitest.config.ts", "eslint.config.js"]
+  "include": ["vitest.config.ts", "eslint.config.js", "dockerfile.test.ts"]
 }
