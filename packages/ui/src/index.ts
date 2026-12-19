@@ -52,3 +52,8 @@ export {
   type CodeBlockProps,
 } from "./components/CodeBlock/CodeBlock";
 export { Switch, type SwitchProps } from "./components/Switch/Switch";
+export {
+  Table,
+  type TableColumn,
+  type TableProps,
+} from "./components/Table/Table";
