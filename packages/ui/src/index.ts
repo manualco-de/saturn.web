@@ -25,3 +25,12 @@ export {
   PageHeader,
   type PageHeaderProps,
 } from "./components/PageHeader/PageHeader";
+export {
+  Badge,
+  type BadgeProps,
+  type BadgeTone,
+} from "./components/Badge/Badge";
+export {
+  SeverityTag,
+  type SeverityTagProps,
+} from "./components/SeverityTag/SeverityTag";
