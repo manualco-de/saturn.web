@@ -1,0 +1,55 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { createRef } from "react";
+import { describe, expect, it, vi } from "vitest";
+import { TextField } from "./TextField";
+
+describe("TextField", () => {
+  it("is found by its label text", () => {
+    render(<TextField label="Email" />);
+    expect(screen.getByLabelText("Email")).toBeInTheDocument();
+  });
+
+  it("marks the input invalid and describes it with the error", () => {
+    render(<TextField label="Email" error="Enter a valid email" />);
+    const input = screen.getByLabelText("Email");
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(input).toHaveAccessibleDescription("Enter a valid email");
+  });
+
+  it("describes the input with the hint and the error", () => {
+    render(<TextField label="Email" hint="Work address" error="Required" />);
+    expect(screen.getByLabelText("Email")).toHaveAccessibleDescription(
+      "Work address Required",
+    );
+  });
+
+  it("is valid and has no description without hint or error", () => {
+    render(<TextField label="Email" />);
+    const input = screen.getByLabelText("Email");
+    expect(input).not.toHaveAttribute("aria-invalid");
+    expect(input).not.toHaveAttribute("aria-describedby");
+  });
+
+  it("calls onChange when typing", () => {
+    const onChange = vi.fn();
+    render(<TextField label="Email" onChange={onChange} />);
+    fireEvent.change(screen.getByLabelText("Email"), {
+      target: { value: "a@b.co" },
+    });
+    expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("forwards the ref to the input element", () => {
+    const ref = createRef<HTMLInputElement>();
+    render(<TextField label="Email" ref={ref} />);
+    expect(ref.current).toBe(screen.getByLabelText("Email"));
+  });
+
+  it("sets the input type", () => {
+    render(<TextField label="Password" type="password" />);
+    expect(screen.getByLabelText("Password")).toHaveAttribute(
+      "type",
+      "password",
+    );
+  });
+});
