@@ -6,7 +6,9 @@ const colours = [
   "bg-border",
   "bg-content",
   "bg-content-muted",
-  "bg-accent",
+  "bg-primary",
+  "bg-link",
+  "bg-focus-ring",
   "bg-success",
   "bg-warning",
   "bg-danger",
@@ -36,11 +38,14 @@ const textSizes = [
   "text-2xl",
 ];
 
-function Tokens() {
+function ThemePanel({ theme }: { theme: "light" | "dark" }) {
   return (
-    <div className="bg-canvas text-content font-sans flex flex-col gap-8 p-6">
+    <div
+      data-theme={theme}
+      className="bg-canvas text-content font-sans flex flex-col gap-8 p-6"
+    >
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl">Colours</h2>
+        <h2 className="text-xl">Colours ({theme})</h2>
         <ul className="grid grid-cols-4 gap-3">
           {colours.map((colour) => (
             <li key={colour} className="flex items-center gap-2 text-sm">
@@ -56,7 +61,7 @@ function Tokens() {
         <h2 className="text-xl">Spacing</h2>
         {spacing.map((width) => (
           <div key={width} className="flex items-center gap-2 text-sm">
-            <span className={`${width} bg-accent h-3`} />
+            <span className={`${width} bg-primary h-3`} />
             {width.replace("w-", "")}
           </div>
         ))}
@@ -67,7 +72,7 @@ function Tokens() {
           {radii.map((radius) => (
             <span
               key={radius}
-              className={`${radius} bg-accent text-accent-content p-3 text-sm`}
+              className={`${radius} bg-primary text-primary-content p-3 text-sm`}
             >
               {radius.replace("rounded-", "")}
             </span>
@@ -84,6 +89,15 @@ function Tokens() {
         <p className="font-mono text-sm">Monospace: npm run build</p>
       </section>
     </div>
+  );
+}
+
+function Tokens() {
+  return (
+    <>
+      <ThemePanel theme="light" />
+      <ThemePanel theme="dark" />
+    </>
   );
 }
 
