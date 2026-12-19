@@ -34,3 +34,12 @@ export {
   SeverityTag,
   type SeverityTagProps,
 } from "./components/SeverityTag/SeverityTag";
+export {
+  ScoreBadge,
+  type ScoreBadgeProps,
+  type ScoreBadgeSize,
+} from "./components/ScoreBadge/ScoreBadge";
+export {
+  CategoryScoreBar,
+  type CategoryScoreBarProps,
+} from "./components/CategoryScoreBar/CategoryScoreBar";
