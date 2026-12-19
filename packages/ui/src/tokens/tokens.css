@@ -1,32 +1,54 @@
 /* The only place colour, spacing, radius and font values are declared.
-   Brand colours are not decided: change the values here and nowhere else. */
+   Each colour is light-dark(light value, dark value), so components use one
+   semantic token and never carry theme-specific code. The theme follows
+   data-theme on any element, or prefers-color-scheme when none is set. */
+:root {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+  }
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 @theme {
   --color-*: initial;
 
-  --color-canvas: #f8fafc;
-  --color-surface: #ffffff;
-  --color-border: #e2e8f0;
-  --color-content: #0f172a;
-  --color-content-muted: #64748b;
-  --color-accent: #4f46e5;
-  --color-accent-content: #ffffff;
+  --color-canvas: light-dark(#ffffff, #1e1e1e);
+  --color-surface: light-dark(#f4f5f7, #252526);
+  --color-border: light-dark(#dfe1e6, #3c3c3c);
+  --color-content: light-dark(#172b4d, #d4d4d4);
+  --color-content-muted: light-dark(#5e6c84, #a0a0a0);
+  --color-primary: #235ca6;
+  --color-primary-content: #ffffff;
+  --color-link: light-dark(#235ca6, #6ea8ea);
+  --color-focus-ring: light-dark(#235ca6, #6ea8ea);
 
-  --color-success: #15803d;
-  --color-warning: #b45309;
-  --color-danger: #b91c1c;
-  --color-info: #0369a1;
+  --color-success: light-dark(#15803d, #4ade80);
+  --color-warning: light-dark(#b45309, #fbbf24);
+  --color-danger: light-dark(#b91c1c, #f87171);
+  --color-info: light-dark(#0369a1, #38bdf8);
 
-  --color-severity-critical: #991b1b;
-  --color-severity-high: #c2410c;
-  --color-severity-medium: #a16207;
-  --color-severity-low: #1d4ed8;
-  --color-severity-info: #475569;
+  --color-severity-critical: light-dark(#991b1b, #f87171);
+  --color-severity-high: light-dark(#c2410c, #fb923c);
+  --color-severity-medium: light-dark(#a16207, #facc15);
+  --color-severity-low: light-dark(#1d4ed8, #60a5fa);
+  --color-severity-info: light-dark(#475569, #a3a3a3);
 
-  --color-grade-a: #15803d;
-  --color-grade-b: #4d7c0f;
-  --color-grade-c: #a16207;
-  --color-grade-d: #c2410c;
-  --color-grade-f: #b91c1c;
+  --color-grade-a: light-dark(#15803d, #4ade80);
+  --color-grade-b: light-dark(#4d7c0f, #a3e635);
+  --color-grade-c: light-dark(#a16207, #facc15);
+  --color-grade-d: light-dark(#c2410c, #fb923c);
+  --color-grade-f: light-dark(#b91c1c, #f87171);
 
   --spacing: 0.25rem;
   --container-page: 72rem;
