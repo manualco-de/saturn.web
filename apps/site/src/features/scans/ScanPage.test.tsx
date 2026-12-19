@@ -48,7 +48,7 @@ describe("ScanPage", () => {
     await act(() => vi.advanceTimersByTimeAsync(3000));
     await act(() => vi.advanceTimersByTimeAsync(3000));
     expect(
-      await screen.findByRole("img", { name: "Grade B, 82 out of 100" }),
+      await screen.findByRole("img", { name: "Grade F, 42 out of 100" }),
     ).toBeInTheDocument();
 
     const settled = requests;

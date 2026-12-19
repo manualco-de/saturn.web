@@ -1,7 +1,10 @@
 import { Badge, ScoreBadge, type ScoreBadgeSize } from "@saturn/ui";
 import type { ScanSummary } from "../../api/types";
 
-type Props = { scan: ScanSummary; size?: ScoreBadgeSize };
+type Props = {
+  scan: Pick<ScanSummary, "grade" | "score">;
+  size?: ScoreBadgeSize;
+};
 
 // The API can return grade E, which the design system has no colour for.
 export function ScanScore({ scan, size }: Props) {
