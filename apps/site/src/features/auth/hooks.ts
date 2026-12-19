@@ -1,5 +1,7 @@
-import { useMutation } from "@tanstack/react-query";
-import { apiPost } from "../../api/client";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { apiGet, apiPost } from "../../api/client";
+import { ApiError } from "../../api/errors";
+import type { User } from "../../api/types";
 
 type Credentials = { email: string; password: string };
 
@@ -14,3 +16,35 @@ export const useVerifyEmail = () =>
     mutationFn: (token: string) =>
       apiPost("/api/auth/verify-email", { body: { token } }),
   });
+
+const ME_QUERY_KEY = ["auth", "me"];
+
+export const useMe = () =>
+  useQuery({
+    queryKey: ME_QUERY_KEY,
+    queryFn: async (): Promise<User | null> => {
+      try {
+        return await apiGet("/api/auth/me");
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 401) return null;
+        throw error;
+      }
+    },
+  });
+
+export const useLogin = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (credentials: Credentials) =>
+      apiPost("/api/auth/login", { body: credentials }),
+    onSuccess: (user) => queryClient.setQueryData(ME_QUERY_KEY, user),
+  });
+};
+
+export const useLogout = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => apiPost("/api/auth/logout"),
+    onSuccess: () => queryClient.clear(),
+  });
+};
