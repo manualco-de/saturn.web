@@ -2,8 +2,8 @@ import { Navigate, type RouteObject } from "react-router-dom";
 import { LoginPage } from "./features/auth/LoginPage";
 import { RequireAuth } from "./features/auth/RequireAuth";
 import { SignUpPage } from "./features/auth/SignUpPage";
-import { TargetsPlaceholderPage } from "./features/auth/TargetsPlaceholderPage";
 import { VerifyEmailPage } from "./features/auth/VerifyEmailPage";
+import { TargetsPage } from "./features/targets/TargetsPage";
 
 export const routes: RouteObject[] = [
   { path: "/", element: <Navigate to="/targets" replace /> },
@@ -12,6 +12,6 @@ export const routes: RouteObject[] = [
   { path: "/verify-email", element: <VerifyEmailPage /> },
   {
     element: <RequireAuth />,
-    children: [{ path: "/targets", element: <TargetsPlaceholderPage /> }],
+    children: [{ path: "/targets", element: <TargetsPage /> }],
   },
 ];
