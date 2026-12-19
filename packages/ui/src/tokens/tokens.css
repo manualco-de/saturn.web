@@ -1,0 +1,48 @@
+/* The only place colour, spacing, radius and font values are declared.
+   Brand colours are not decided: change the values here and nowhere else. */
+@theme {
+  --color-*: initial;
+
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-content: #0f172a;
+  --color-content-muted: #64748b;
+  --color-accent: #4f46e5;
+  --color-accent-content: #ffffff;
+
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #b91c1c;
+  --color-info: #0369a1;
+
+  --color-severity-critical: #991b1b;
+  --color-severity-high: #c2410c;
+  --color-severity-medium: #a16207;
+  --color-severity-low: #1d4ed8;
+  --color-severity-info: #475569;
+
+  --color-grade-a: #15803d;
+  --color-grade-b: #4d7c0f;
+  --color-grade-c: #a16207;
+  --color-grade-d: #c2410c;
+  --color-grade-f: #b91c1c;
+
+  --spacing: 0.25rem;
+  --container-page: 72rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-full: 9999px;
+
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+}

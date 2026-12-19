@@ -1,0 +1,96 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+
+const colours = [
+  "bg-canvas",
+  "bg-surface",
+  "bg-border",
+  "bg-content",
+  "bg-content-muted",
+  "bg-accent",
+  "bg-success",
+  "bg-warning",
+  "bg-danger",
+  "bg-info",
+  "bg-severity-critical",
+  "bg-severity-high",
+  "bg-severity-medium",
+  "bg-severity-low",
+  "bg-severity-info",
+  "bg-grade-a",
+  "bg-grade-b",
+  "bg-grade-c",
+  "bg-grade-d",
+  "bg-grade-f",
+];
+
+const spacing = ["w-1", "w-2", "w-4", "w-6", "w-8", "w-12", "w-16"];
+
+const radii = ["rounded-sm", "rounded-md", "rounded-lg", "rounded-full"];
+
+const textSizes = [
+  "text-xs",
+  "text-sm",
+  "text-base",
+  "text-lg",
+  "text-xl",
+  "text-2xl",
+];
+
+function Tokens() {
+  return (
+    <div className="bg-canvas text-content font-sans flex flex-col gap-8 p-6">
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl">Colours</h2>
+        <ul className="grid grid-cols-4 gap-3">
+          {colours.map((colour) => (
+            <li key={colour} className="flex items-center gap-2 text-sm">
+              <span
+                className={`${colour} border-border h-8 w-8 rounded-md border`}
+              />
+              {colour.replace("bg-", "")}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl">Spacing</h2>
+        {spacing.map((width) => (
+          <div key={width} className="flex items-center gap-2 text-sm">
+            <span className={`${width} bg-accent h-3`} />
+            {width.replace("w-", "")}
+          </div>
+        ))}
+      </section>
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl">Radius</h2>
+        <div className="flex gap-3">
+          {radii.map((radius) => (
+            <span
+              key={radius}
+              className={`${radius} bg-accent text-accent-content p-3 text-sm`}
+            >
+              {radius.replace("rounded-", "")}
+            </span>
+          ))}
+        </div>
+      </section>
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl">Type</h2>
+        {textSizes.map((size) => (
+          <p key={size} className={size}>
+            {size.replace("text-", "")} The quick brown fox
+          </p>
+        ))}
+        <p className="font-mono text-sm">Monospace: npm run build</p>
+      </section>
+    </div>
+  );
+}
+
+const meta: Meta<typeof Tokens> = {
+  title: "Design system/Tokens",
+  component: Tokens,
+};
+export default meta;
+
+export const Overview: StoryObj<typeof Tokens> = {};
