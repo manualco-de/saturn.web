@@ -51,3 +51,4 @@ export {
   CodeBlock,
   type CodeBlockProps,
 } from "./components/CodeBlock/CodeBlock";
+export { Switch, type SwitchProps } from "./components/Switch/Switch";
