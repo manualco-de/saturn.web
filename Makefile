@@ -1,4 +1,4 @@
-.PHONY: install format lint types test check dev build
+.PHONY: install format lint types api-types test check dev build
 
 install:
 	npm ci
@@ -13,10 +13,13 @@ lint:
 types:
 	npx tsc -b
 
+api-types:
+	npm run api:types:check --workspace site
+
 test:
 	npx vitest run
 
-check: lint types test
+check: lint api-types types test
 
 dev:
 	npm run dev --workspace site

@@ -1,9 +1,10 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "resolveJsonModule": true,
     "outDir": "../../node_modules/.cache/tsc/site",
     "types": ["vite/client", "@testing-library/jest-dom/vitest"]
   },
-  "include": ["src", "vite.config.ts"],
+  "include": ["src", "src/**/*.json", "vite.config.ts"],
   "references": [{ "path": "../../packages/ui" }]
 }
