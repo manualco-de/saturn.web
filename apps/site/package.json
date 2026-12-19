@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build"
+    "build": "tsc -b && vite build",
+    "api:types": "openapi-typescript src/api/openapi.json -o src/api/schema.d.ts",
+    "api:types:check": "f=$(mktemp) && openapi-typescript src/api/openapi.json -o \"$f\" && diff -q \"$f\" src/api/schema.d.ts"
   },
   "dependencies": {
     "@saturn/ui": "*",

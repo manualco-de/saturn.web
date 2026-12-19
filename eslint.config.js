@@ -5,7 +5,14 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["**/dist", "**/node_modules", "**/*.tsbuildinfo"] },
+  {
+    ignores: [
+      "**/dist",
+      "**/node_modules",
+      "**/*.tsbuildinfo",
+      "apps/site/src/api/schema.d.ts",
+    ],
+  },
   js.configs.recommended,
   tseslint.configs.strict,
   {
