@@ -28,6 +28,51 @@ export const mockTargets: Target[] = [
   },
 ];
 
+const findTarget = (id: string | readonly string[]) =>
+  mockTargets.find((target) => target.id === id);
+
+const notFound = () =>
+  HttpResponse.json(
+    {
+      error: {
+        code: "target_not_found",
+        message: "Target not found.",
+        fields: null,
+      },
+    },
+    { status: 404 },
+  );
+
 export const targetsHandlers = [
   http.get("/api/targets", () => HttpResponse.json(mockTargets)),
+  http.post("/api/targets", async ({ request }) => {
+    const { hostname } = (await request.json()) as { hostname: string };
+    return HttpResponse.json(
+      {
+        ...mockTargets[1],
+        id: "c1d2e3f4-0000-4000-8000-000000000001",
+        hostname,
+      },
+      { status: 201 },
+    );
+  }),
+  http.get("/api/targets/:id", ({ params }) => {
+    const target = findTarget(params.id as string);
+    return target ? HttpResponse.json(target) : notFound();
+  }),
+  http.post("/api/targets/:id/verify", ({ params }) => {
+    const target = findTarget(params.id as string);
+    return target
+      ? HttpResponse.json({
+          ...target,
+          verified: true,
+          verified_at: "2026-12-19T00:00:00Z",
+        })
+      : notFound();
+  }),
+  http.delete("/api/targets/:id", ({ params }) =>
+    findTarget(params.id as string)
+      ? new HttpResponse(null, { status: 204 })
+      : notFound(),
+  ),
 ];
