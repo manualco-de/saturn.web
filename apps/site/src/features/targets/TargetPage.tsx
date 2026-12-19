@@ -1,6 +1,7 @@
 import { Alert, Badge, PageHeader, Spinner } from "@saturn/ui";
 import { Link, useParams } from "react-router-dom";
 import { ApiError } from "../../api/errors";
+import { TargetScans } from "../scans/TargetScans";
 import { DeleteTargetButton } from "./DeleteTargetButton";
 import { useTarget } from "./hooks";
 import { VerificationSteps } from "./VerificationSteps";
@@ -55,7 +56,7 @@ export function TargetPage() {
       ) : (
         <VerificationSteps target={target} />
       )}
-      {/* The Scan engine feature adds <TargetScans /> here. */}
+      <TargetScans target={target} />
       <DeleteTargetButton id={target.id} />
     </main>
   );
