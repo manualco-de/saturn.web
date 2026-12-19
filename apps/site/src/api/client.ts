@@ -1,5 +1,6 @@
 import createClient, {
   type ClientPathsWithMethod,
+  type FetchResponse,
   type MaybeOptionalInit,
 } from "openapi-fetch";
 import { apiErrorFromBody, networkError } from "./errors";
@@ -63,9 +64,19 @@ const client = createClient<paths>({
 type Method = "get" | "post" | "put" | "patch" | "delete";
 type Path<M extends Method> = ClientPathsWithMethod<typeof client, M>;
 type InitParam<Init> = Record<string, never> extends Init ? [Init?] : [Init];
-type Settled<T> = { data?: T; error?: unknown; response: Response };
+type Settled = { data?: unknown; error?: unknown; response: Response };
 
-const unwrap = <T>({ data, error, response }: Settled<T>): T => {
+// The success body of a call, typed from the schema.
+type Data<P extends keyof paths, M extends Method> = Extract<
+  FetchResponse<
+    NonNullable<paths[P][M & keyof paths[P]]>,
+    MaybeOptionalInit<paths[P], M>,
+    "application/json"
+  >,
+  { data: unknown }
+>["data"];
+
+const unwrap = <T>({ data, error, response }: Settled): T => {
   if (response.ok) return data as T;
   throw apiErrorFromBody(response.status, error);
 };
@@ -73,19 +84,19 @@ const unwrap = <T>({ data, error, response }: Settled<T>): T => {
 export const apiGet = async <P extends Path<"get">>(
   path: P,
   ...init: InitParam<MaybeOptionalInit<paths[P], "get">>
-) => unwrap(await client.GET(path, ...(init as [never])));
+) => unwrap<Data<P, "get">>(await client.GET(path, ...(init as [never])));
 
 export const apiPost = async <P extends Path<"post">>(
   path: P,
   ...init: InitParam<MaybeOptionalInit<paths[P], "post">>
-) => unwrap(await client.POST(path, ...(init as [never])));
+) => unwrap<Data<P, "post">>(await client.POST(path, ...(init as [never])));
 
 export const apiPatch = async <P extends Path<"patch">>(
   path: P,
   ...init: InitParam<MaybeOptionalInit<paths[P], "patch">>
-) => unwrap(await client.PATCH(path, ...(init as [never])));
+) => unwrap<Data<P, "patch">>(await client.PATCH(path, ...(init as [never])));
 
 export const apiDelete = async <P extends Path<"delete">>(
   path: P,
   ...init: InitParam<MaybeOptionalInit<paths[P], "delete">>
-) => unwrap(await client.DELETE(path, ...(init as [never])));
+) => unwrap<Data<P, "delete">>(await client.DELETE(path, ...(init as [never])));
