@@ -28,6 +28,14 @@ export const mockTargets: Target[] = [
   },
 ];
 
+export const getMockTarget = (hostname: string): Target => {
+  const target = mockTargets.find(
+    (candidate) => candidate.hostname === hostname,
+  );
+  if (!target) throw new Error(`No mock target ${hostname}`);
+  return target;
+};
+
 const findTarget = (id: string | readonly string[]) =>
   mockTargets.find((target) => target.id === id);
 

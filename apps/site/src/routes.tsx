@@ -5,6 +5,7 @@ import { LoginPage } from "./features/auth/LoginPage";
 import { RequireAuth } from "./features/auth/RequireAuth";
 import { SignUpPage } from "./features/auth/SignUpPage";
 import { VerifyEmailPage } from "./features/auth/VerifyEmailPage";
+import { ScanPage } from "./features/scans/ScanPage";
 import { AddTargetPage } from "./features/targets/AddTargetPage";
 import { TargetPage } from "./features/targets/TargetPage";
 import { TargetsPage } from "./features/targets/TargetsPage";
@@ -20,6 +21,7 @@ export const routes: RouteObject[] = [
       { path: "/targets", element: <TargetsPage /> },
       { path: "/targets/new", element: <AddTargetPage /> },
       { path: "/targets/:id", element: <TargetPage /> },
+      { path: "/scans/:id", element: <ScanPage /> },
       {
         element: <RequireAdmin />,
         children: [{ path: "/admin/checks", element: <ChecklistPage /> }],
