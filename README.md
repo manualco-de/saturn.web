@@ -27,3 +27,17 @@ make install
 
 - `packages/ui` (`@saturn/ui`): the design system; presentational components only.
 - `apps/site`: the Vite + React site.
+
+## Docker image
+
+The site is static files, so the image is a one-shot copier, not a running service.
+
+```
+docker build -t saturn-web .
+```
+
+The build stage runs `npm ci` and builds `apps/site` on Node 24. The final Alpine stage holds only the built files. Its command empties `/srv/web` and copies the build into it, then exits. Mount the volume Caddy serves at `/srv/web`:
+
+```
+docker run --rm -v web_dist:/srv/web saturn-web
+```
