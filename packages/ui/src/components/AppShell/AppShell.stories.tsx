@@ -28,3 +28,9 @@ export const WithBanner: Story = {
     banner: <Alert tone="warning">Verify your email address.</Alert>,
   },
 };
+export const WithFooter: Story = {
+  args: { footer: "Saturn scans only sites you own." },
+};
+export const ProseWidthWithoutNav: Story = {
+  args: { nav: undefined, width: "prose" },
+};
