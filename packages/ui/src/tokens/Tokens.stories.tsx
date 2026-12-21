@@ -3,16 +3,25 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 const colours = [
   "bg-canvas",
   "bg-surface",
+  "bg-surface-sunken",
   "bg-border",
+  "bg-border-strong",
   "bg-content",
   "bg-content-muted",
   "bg-primary",
+  "bg-primary-hover",
+  "bg-primary-subtle",
+  "bg-brand-panel",
   "bg-link",
   "bg-focus-ring",
   "bg-success",
   "bg-warning",
   "bg-danger",
   "bg-info",
+  "bg-success-subtle",
+  "bg-warning-subtle",
+  "bg-danger-subtle",
+  "bg-info-subtle",
   "bg-severity-critical",
   "bg-severity-high",
   "bg-severity-medium",
@@ -30,6 +39,8 @@ const spacing = ["w-1", "w-2", "w-4", "w-6", "w-8", "w-12", "w-16"];
 
 const radii = ["rounded-sm", "rounded-md", "rounded-lg", "rounded-full"];
 
+const shadows = ["shadow-raised", "shadow-overlay"];
+
 const textSizes = [
   "text-xs",
   "text-sm",
@@ -37,6 +48,7 @@ const textSizes = [
   "text-lg",
   "text-xl",
   "text-2xl",
+  "text-3xl",
 ];
 
 function ThemePanel({ theme }: { theme: "light" | "dark" }) {
@@ -76,6 +88,19 @@ function ThemePanel({ theme }: { theme: "light" | "dark" }) {
               className={`${radius} bg-primary text-primary-content p-3 text-sm`}
             >
               {radius.replace("rounded-", "")}
+            </span>
+          ))}
+        </div>
+      </section>
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl">Shadow</h2>
+        <div className="flex gap-3">
+          {shadows.map((shadow) => (
+            <span
+              key={shadow}
+              className={`${shadow} bg-surface rounded-md p-3 text-sm`}
+            >
+              {shadow.replace("shadow-", "")}
             </span>
           ))}
         </div>

@@ -42,6 +42,16 @@ const textPairs: [string, string][] = [
   ["primary-content", "primary"],
   ["link", "canvas"],
   ["link", "surface"],
+  ["content", "surface-sunken"],
+  ["content-muted", "surface-sunken"],
+  ["link", "surface-sunken"],
+  ["link", "primary-subtle"],
+  ["primary-content", "primary-hover"],
+  ["brand-panel-content", "brand-panel"],
+  ...["success", "warning", "danger", "info"].map((tone): [string, string] => [
+    "content",
+    `${tone}-subtle`,
+  ]),
 ];
 
 const statusColours = [
@@ -67,6 +77,8 @@ const surfaces = ["canvas", "surface"];
 const uiPairs: [string, string][] = [
   ["focus-ring", "canvas"],
   ["focus-ring", "surface"],
+  ["border-strong", "canvas"],
+  ["border-strong", "surface"],
   ...statusColours.flatMap((colour): [string, string][] =>
     surfaces.map((surface) => [colour, surface]),
   ),
