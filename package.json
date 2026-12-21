@@ -9,6 +9,10 @@
     "packages/*",
     "apps/*"
   ],
+  "scripts": {
+    "storybook": "npm run storybook --workspace @saturn/ui",
+    "build-storybook": "npm run build-storybook --workspace @saturn/ui"
+  },
   "devDependencies": {
     "@apidevtools/swagger-parser": "^13.1.0",
     "@eslint/js": "^10.0.1",
