@@ -1,13 +1,11 @@
 import { Alert, Badge, PageHeader, Spinner } from "@saturn/ui";
 import { Link, useParams } from "react-router-dom";
 import { ApiError } from "../../api/errors";
+import { formatDate } from "../../lib/formatDate";
 import { TargetScans } from "../scans/TargetScans";
 import { DeleteTargetButton } from "./DeleteTargetButton";
 import { useTarget } from "./hooks";
 import { VerificationSteps } from "./VerificationSteps";
-
-const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-GB", { timeZone: "UTC" });
 
 export function TargetPage() {
   const { id = "" } = useParams();
