@@ -6,6 +6,7 @@ export type CardProps = Omit<HTMLAttributes<HTMLDivElement>, "title"> & {
   actions?: ReactNode;
   footer?: ReactNode;
   headingLevel?: 2 | 3;
+  flush?: boolean;
 };
 
 export function Card({
@@ -13,6 +14,7 @@ export function Card({
   actions,
   footer,
   headingLevel = 2,
+  flush = false,
   children,
   className,
   ...nativeProps
@@ -22,20 +24,24 @@ export function Card({
     <div
       {...nativeProps}
       className={cn(
-        "flex flex-col gap-4 rounded-lg border border-border bg-surface p-4 text-content",
+        "flex flex-col rounded-lg border border-border bg-canvas text-content",
         className,
       )}
     >
       {(title || actions) && (
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
           {title && (
-            <Heading className="text-xl font-semibold">{title}</Heading>
+            <Heading className="text-base font-semibold">{title}</Heading>
           )}
           {actions}
         </div>
       )}
-      {children}
-      {footer && <div className="border-t border-border pt-4">{footer}</div>}
+      <div className={flush ? undefined : "p-4"}>{children}</div>
+      {footer && (
+        <div className="border-t border-border px-4 py-3 text-sm text-content-muted">
+          {footer}
+        </div>
+      )}
     </div>
   );
 }

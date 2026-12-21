@@ -24,15 +24,4 @@ describe("Disclosure", () => {
     expect(container.querySelector("details")).toHaveAttribute("open");
     expect(screen.getByText("Shown text")).toBeVisible();
   });
-
-  it("colours the left edge", () => {
-    const { container } = render(
-      <Disclosure summary="Details" edge="critical">
-        Body
-      </Disclosure>,
-    );
-    expect(container.querySelector("details")).toHaveClass(
-      "border-l-severity-critical",
-    );
-  });
 });

@@ -38,15 +38,19 @@ export function Dialog({
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
-      className="m-auto w-full max-w-md rounded-lg border border-border bg-surface p-0 text-content shadow-overlay backdrop:bg-black/50"
+      className="m-auto w-full max-w-md rounded-lg border border-border bg-surface p-0 text-content shadow-overlay backdrop:bg-backdrop"
     >
-      <div className="flex flex-col gap-4 p-6">
-        <h2 id={titleId} className="text-lg font-semibold">
+      <div className="border-b border-border px-4 py-3">
+        <h2 id={titleId} className="text-base font-semibold">
           {title}
         </h2>
-        {children && <div>{children}</div>}
-        {actions && <div className="flex justify-end gap-2">{actions}</div>}
       </div>
+      {children && <div className="p-4">{children}</div>}
+      {actions && (
+        <div className="flex justify-end gap-2 border-t border-border px-4 py-3">
+          {actions}
+        </div>
+      )}
     </dialog>
   );
 }
