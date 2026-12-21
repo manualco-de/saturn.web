@@ -32,9 +32,9 @@ describe("AuthLayout", () => {
     expect(screen.getByText("Second fact")).toBeInTheDocument();
   });
 
-  it("hides the ring art from assistive technology", () => {
-    const { container } = renderLayout();
-    const art = container.querySelector("svg");
-    expect(art).toHaveAttribute("aria-hidden", "true");
+  it("renders the facts as a list with one item per fact", () => {
+    renderLayout();
+    const list = screen.getByRole("list");
+    expect(within(list).getAllByRole("listitem")).toHaveLength(2);
   });
 });
