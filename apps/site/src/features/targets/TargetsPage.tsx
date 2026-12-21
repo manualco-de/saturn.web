@@ -41,6 +41,7 @@ const columns: TableColumn<Target>[] = [
   {
     key: "site",
     header: "Site",
+    emphasis: true,
     render: (target) => (
       <Link to={`/targets/${target.id}`} className="font-mono">
         {target.hostname}
@@ -105,15 +106,13 @@ export function TargetsPage() {
         </Card>
       )}
       {targets.length > 0 && (
-        <Card className="p-0">
-          <Table
-            columns={columns}
-            rows={targets}
-            getRowKey={(target) => target.id}
-            emptyMessage=""
-            caption="Your sites"
-          />
-        </Card>
+        <Table
+          columns={columns}
+          rows={targets}
+          getRowKey={(target) => target.id}
+          emptyMessage=""
+          caption="Your sites"
+        />
       )}
     </div>
   );
