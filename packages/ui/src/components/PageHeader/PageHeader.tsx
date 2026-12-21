@@ -17,11 +17,16 @@ export function PageHeader({
   mono = false,
 }: PageHeaderProps) {
   return (
-    <div className="mb-6 flex flex-col gap-2">
+    <div className="mb-6 flex flex-col gap-2 border-b border-border pb-4">
       {breadcrumbs}
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className={cn("text-2xl font-semibold", mono && "font-mono")}>
+          <h1
+            className={cn(
+              "font-semibold tracking-tight",
+              mono ? "font-mono text-xl" : "text-2xl",
+            )}
+          >
             {title}
           </h1>
           {description && (

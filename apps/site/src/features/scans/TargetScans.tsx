@@ -47,7 +47,7 @@ const columns: TableColumn<ScanSummary>[] = [
   {
     key: "score",
     header: "Result",
-    render: (scan) => <ScanScore scan={scan} size="sm" />,
+    render: (scan) => <ScanScore scan={scan} />,
   },
 ];
 

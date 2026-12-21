@@ -13,7 +13,7 @@ export function Logo({ variant = "full", size = "md" }: LogoProps) {
     <span
       role="img"
       aria-label="Saturn"
-      className="inline-flex items-center gap-2 font-semibold text-content"
+      className="inline-flex items-center gap-2 font-semibold tracking-tight text-content"
     >
       <svg
         aria-hidden="true"

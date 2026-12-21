@@ -49,9 +49,9 @@ export function ScoreRing({
         viewBox="0 0 100 100"
         className="absolute inset-0 -rotate-90"
         fill="none"
-        strokeWidth="8"
+        strokeWidth="5"
       >
-        <circle cx="50" cy="50" r="44" className="stroke-primary-subtle" />
+        <circle cx="50" cy="50" r="44" className="stroke-surface-strong" />
         <circle
           cx="50"
           cy="50"
@@ -67,7 +67,7 @@ export function ScoreRing({
         aria-hidden="true"
         className="relative flex flex-col items-center leading-none"
       >
-        <span className="text-5xl font-bold">{grade}</span>
+        <span className="text-5xl font-semibold">{grade}</span>
         <span className="mt-1 font-mono text-sm text-content-muted">
           {clampedScore} / {MAX_SCORE}
         </span>

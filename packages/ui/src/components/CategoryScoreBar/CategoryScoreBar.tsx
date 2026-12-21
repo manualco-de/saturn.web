@@ -20,7 +20,7 @@ export function CategoryScoreBar({
     <div {...nativeProps} className={cn("flex flex-col gap-1", className)}>
       <div className="flex justify-between text-sm text-content">
         <span>{label}</span>
-        <span className="text-content-muted">{clampedScore}</span>
+        <span className="font-mono text-content-muted">{clampedScore}</span>
       </div>
       <div
         role="meter"
@@ -28,10 +28,10 @@ export function CategoryScoreBar({
         aria-valuemin={MIN_SCORE}
         aria-valuemax={MAX_SCORE}
         aria-valuenow={clampedScore}
-        className="h-2 overflow-hidden rounded-full bg-border"
+        className="h-1 overflow-hidden rounded-sm bg-surface-strong"
       >
         <div
-          className="h-full rounded-full bg-primary"
+          className="h-full rounded-sm bg-primary"
           style={{ width: `${clampedScore}%` }}
         />
       </div>

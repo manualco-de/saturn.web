@@ -37,7 +37,6 @@ export {
 export {
   ScoreBadge,
   type ScoreBadgeProps,
-  type ScoreBadgeSize,
 } from "./components/ScoreBadge/ScoreBadge";
 export {
   ScoreRing,

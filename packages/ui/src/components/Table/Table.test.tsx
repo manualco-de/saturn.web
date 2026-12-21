@@ -52,6 +52,28 @@ describe("Table", () => {
     expect(screen.queryByText("Nobody here")).not.toBeInTheDocument();
   });
 
+  it("renders the content of an emphasis column", () => {
+    render(
+      <Table
+        columns={[
+          {
+            key: "name",
+            header: "Name",
+            emphasis: true,
+            render: (row: Person) => <a href={`/${row.id}`}>{row.name}</a>,
+          },
+        ]}
+        rows={people}
+        getRowKey={(row) => row.id}
+        emptyMessage="Nobody here"
+      />,
+    );
+    expect(screen.getByRole("link", { name: "Ada" })).toHaveAttribute(
+      "href",
+      "/a",
+    );
+  });
+
   it("puts render output in the right cell", () => {
     renderTable(people);
     const row = screen.getByRole("row", { name: /Alan/ });

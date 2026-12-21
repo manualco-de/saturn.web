@@ -45,6 +45,19 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const Empty: Story = { args: { rows: [] } };
+export const WithEmphasisLink: Story = {
+  args: {
+    columns: [
+      {
+        ...domainColumn,
+        emphasis: true,
+        render: (row) => <a href={`#${row.id}`}>{row.domain}</a>,
+      },
+      statusColumn,
+      scoreColumn,
+    ],
+  },
+};
 export const WithBadgeCells: Story = {
   args: {
     columns: [

@@ -10,7 +10,7 @@ export function ScanReport({ report }: Props) {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-2">
-        <ScanScore scan={report} size="lg" />
+        <ScanScore scan={report} />
         <h2 className="text-xl font-semibold">{summary.headline}</h2>
         <p>{summary.counts}</p>
       </header>

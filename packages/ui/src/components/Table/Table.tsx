@@ -6,6 +6,7 @@ export type TableColumn<Row> = {
   header: ReactNode;
   render: (row: Row) => ReactNode;
   align?: "start" | "end";
+  emphasis?: boolean;
 };
 
 export type TableProps<Row> = {
@@ -18,6 +19,10 @@ export type TableProps<Row> = {
 };
 
 const alignClasses = { start: "text-start", end: "text-end" };
+
+// A link inside an emphasised cell is the row's main link.
+const emphasisClasses =
+  "font-medium [&_a]:text-content [&_a]:underline [&_a]:decoration-border [&_a]:underline-offset-4 [&_a:hover]:decoration-content";
 
 export function Table<Row>({
   columns,
@@ -32,12 +37,12 @@ export function Table<Row>({
       <table className="w-full border-collapse text-sm text-content">
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>
-          <tr className="bg-surface-subtle text-xs uppercase text-content-muted">
+          <tr className="text-content-muted">
             {columns.map(({ key, header, align = "start" }) => (
               <th
                 key={key}
                 scope="col"
-                className={cn("px-3 py-2 font-medium", alignClasses[align])}
+                className={cn("px-3 py-2 font-normal", alignClasses[align])}
               >
                 {header}
               </th>
@@ -49,7 +54,7 @@ export function Table<Row>({
             <tr>
               <td
                 colSpan={columns.length}
-                className="px-3 py-6 text-center text-content-muted"
+                className="border-t border-border px-3 py-6 text-start text-content-muted"
               >
                 {emptyMessage}
               </td>
@@ -58,12 +63,16 @@ export function Table<Row>({
             rows.map((row) => (
               <tr
                 key={getRowKey(row)}
-                className="border-b border-border hover:bg-surface-subtle"
+                className="h-11 border-t border-border hover:bg-surface-subtle"
               >
-                {columns.map(({ key, render, align = "start" }) => (
+                {columns.map(({ key, render, align = "start", emphasis }) => (
                   <td
                     key={key}
-                    className={cn("px-3 py-3", alignClasses[align])}
+                    className={cn(
+                      "px-3",
+                      alignClasses[align],
+                      emphasis && emphasisClasses,
+                    )}
                   >
                     {render(row)}
                   </td>
