@@ -8,6 +8,7 @@ export const scanKeys = {
   all: ["scans"] as const,
   list: (targetId: string) => [...scanKeys.all, "list", targetId] as const,
   detail: (id: string) => [...scanKeys.all, "detail", id] as const,
+  quota: ["scan-quota"] as const,
 };
 
 export const isScanActive = (status: ScanSummary["status"]) =>
@@ -28,9 +29,18 @@ export const useStartScan = (targetId: string) => {
         params: { path: { id: targetId } },
       }),
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: scanKeys.list(targetId) }),
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: scanKeys.list(targetId) }),
+        queryClient.invalidateQueries({ queryKey: scanKeys.quota }),
+      ]),
   });
 };
+
+export const useScanQuota = () =>
+  useQuery({
+    queryKey: scanKeys.quota,
+    queryFn: () => apiGet("/api/scan-quota"),
+  });
 
 export const useScan = (scanId: string) =>
   useQuery({
