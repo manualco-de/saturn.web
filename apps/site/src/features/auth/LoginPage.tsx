@@ -46,7 +46,7 @@ export function LoginPage() {
   return (
     <AuthPage>
       <form onSubmit={submit} noValidate className="flex flex-col gap-4">
-        <h1 className="text-2xl font-semibold">Log in</h1>
+        <h1 className="text-xl font-semibold">Log in</h1>
         {passwordReset && (
           <Alert tone="success">{PASSWORD_RESET_MESSAGE}</Alert>
         )}
@@ -55,6 +55,7 @@ export function LoginPage() {
         )}
         <TextField
           label="Email"
+          fieldSize="lg"
           type="email"
           autoComplete="email"
           value={email}
@@ -63,6 +64,7 @@ export function LoginPage() {
         <div className="flex flex-col gap-1">
           <TextField
             label="Password"
+            fieldSize="lg"
             type="password"
             autoComplete="current-password"
             value={password}
@@ -72,7 +74,12 @@ export function LoginPage() {
             Forgot password?
           </Link>
         </div>
-        <Button type="submit" variant="primary" loading={login.isPending}>
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          loading={login.isPending}
+        >
           Log in
         </Button>
         <p className="text-sm">
