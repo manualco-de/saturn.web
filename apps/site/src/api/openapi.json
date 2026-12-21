@@ -41,7 +41,12 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["email", "password"],
+                "required": [
+                  "email",
+                  "password",
+                  "accepted_terms",
+                  "terms_version"
+                ],
                 "properties": {
                   "email": {
                     "type": "string"
@@ -50,6 +55,16 @@
                     "type": "string",
                     "minLength": 12,
                     "maxLength": 128
+                  },
+                  "accepted_terms": {
+                    "type": "boolean",
+                    "enum": [true],
+                    "description": "Must be `true`."
+                  },
+                  "terms_version": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32
                   }
                 }
               }
@@ -75,7 +90,7 @@
             }
           },
           "422": {
-            "description": "`validation_error` with `fields` set.",
+            "description": "`validation_error` with `fields` set (`accepted_terms` when missing or false).",
             "content": {
               "application/json": {
                 "schema": {
@@ -334,11 +349,16 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["hostname"],
+                "required": ["hostname", "authority_confirmed"],
                 "properties": {
                   "hostname": {
                     "type": "string",
                     "description": "A hostname or URL; it is normalised."
+                  },
+                  "authority_confirmed": {
+                    "type": "boolean",
+                    "enum": [true],
+                    "description": "Must be `true`."
                   }
                 }
               }
@@ -382,7 +402,7 @@
             }
           },
           "422": {
-            "description": "`invalid_hostname` with `fields.hostname`.",
+            "description": "`validation_error` with `fields.authority_confirmed` when missing or false; `invalid_hostname` with `fields.hostname`; `hostname_blocked`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -619,7 +639,7 @@
             }
           },
           "409": {
-            "description": "`target_not_verified` or `scan_in_progress` (the user already has a queued or running scan).",
+            "description": "`target_not_verified` or `scan_in_progress` (the user already has a queued or running scan). Also `hostname_blocked`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -949,6 +969,321 @@
           }
         }
       }
+    },
+    "/api/auth/resend-verification": {
+      "post": {
+        "summary": "Resend the verification email",
+        "tags": ["auth"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email"],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Always sent; an email goes out only when the account exists and is not verified.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status"],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": ["verification_sent"]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`validation_error`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`rate_limited` with a `Retry-After` header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/forgot-password": {
+      "post": {
+        "summary": "Request a password reset email",
+        "tags": ["auth"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email"],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Always sent; an email goes out only when the account exists. The link is valid for 1 hour.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status"],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": ["reset_sent"]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`validation_error`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`rate_limited` with a `Retry-After` header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/reset-password": {
+      "post": {
+        "summary": "Set a new password with a reset token",
+        "tags": ["auth"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["token", "password"],
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 12,
+                    "maxLength": 128
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Password set, email marked verified, refresh tokens revoked. The user is not logged in.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status"],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": ["password_reset"]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`invalid_token`: expired, tampered, wrong purpose, already used or unknown user.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`validation_error`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`rate_limited`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/scan-quota": {
+      "get": {
+        "summary": "The user's monthly scan quota",
+        "tags": ["scans"],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The quota.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScanQuota"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "`not_authenticated`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pentest-enquiries": {
+      "post": {
+        "summary": "Send a penetration test enquiry",
+        "tags": ["enquiries"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "email", "message"],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "company": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "hostname": {
+                    "type": "string",
+                    "maxLength": 253
+                  },
+                  "scan_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Stored only when the scan belongs to the signed-in user, otherwise dropped without an error."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Stored and emailed. No session needed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["status"],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": ["received"]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`validation_error` with `fields`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`rate_limited`: 5 per hour per IP.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1064,6 +1399,17 @@
           },
           "verification": {
             "$ref": "#/components/schemas/TargetVerification"
+          },
+          "latest_scan": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ScanSummary"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The target's most recent scan, or `null` when it has none."
           }
         }
       },
@@ -1348,6 +1694,13 @@
           "combined_fix_prompt": {
             "type": "string",
             "description": "Empty when there are no findings."
+          },
+          "incomplete_checks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IncompleteCheck"
+            },
+            "description": "Checks that did not complete. Empty when every check completed, and for scans made before this field existed."
           }
         }
       },
@@ -1471,6 +1824,45 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "IncompleteCheck": {
+        "type": "object",
+        "required": ["check_key", "title", "category"],
+        "properties": {
+          "check_key": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          }
+        }
+      },
+      "ScanQuota": {
+        "type": "object",
+        "required": ["limit", "used", "remaining", "resets_at"],
+        "properties": {
+          "limit": {
+            "type": ["integer", "null"],
+            "description": "`null` when no monthly limit is configured."
+          },
+          "used": {
+            "type": "integer",
+            "description": "Scans created since the start of the current UTC month."
+          },
+          "remaining": {
+            "type": ["integer", "null"],
+            "minimum": 0,
+            "description": "`null` when no monthly limit is configured."
+          },
+          "resets_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Start of the next UTC month."
           }
         }
       }

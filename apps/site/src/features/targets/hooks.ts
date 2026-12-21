@@ -21,11 +21,14 @@ export const useTarget = (id: string) =>
     retry: false,
   });
 
+// The add-site form has no confirmation checkbox until SAT-99, which removes this.
 export const useCreateTarget = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (hostname: string) =>
-      apiPost("/api/targets", { body: { hostname } }),
+      apiPost("/api/targets", {
+        body: { hostname, authority_confirmed: true },
+      }),
     onSuccess: (target) => {
       queryClient.setQueryData(targetKeys.detail(target.id), target);
       return queryClient.invalidateQueries({ queryKey: targetKeys.list() });

@@ -21,6 +21,15 @@ export const authHandlers = [
   http.post("/api/auth/register", () =>
     HttpResponse.json({ status: "verification_sent" }, { status: 202 }),
   ),
+  http.post("/api/auth/resend-verification", () =>
+    HttpResponse.json({ status: "verification_sent" }, { status: 202 }),
+  ),
+  http.post("/api/auth/forgot-password", () =>
+    HttpResponse.json({ status: "reset_sent" }, { status: 202 }),
+  ),
+  http.post("/api/auth/reset-password", () =>
+    HttpResponse.json({ status: "password_reset" }),
+  ),
   http.post("/api/auth/verify-email", () =>
     HttpResponse.json({ status: "verified" }),
   ),

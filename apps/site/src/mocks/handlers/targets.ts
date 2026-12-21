@@ -1,5 +1,17 @@
 import { http, HttpResponse } from "msw";
-import type { Target } from "../../api/types";
+import type { ScanSummary, Target } from "../../api/types";
+
+export const completedScan: ScanSummary = {
+  id: "9a8b7c6d-5e4f-4a3b-2c1d-0e9f8a7b6c5d",
+  target_id: "0b6f8c1e-5a3d-4f2b-8c9d-1e2f3a4b5c6d",
+  tier: "passive",
+  status: "completed",
+  score: 42,
+  grade: "F",
+  created_at: "2026-12-18T10:05:00Z",
+  started_at: "2026-12-18T10:05:05Z",
+  finished_at: "2026-12-18T10:06:10Z",
+};
 
 export const mockTargets: Target[] = [
   {
@@ -8,6 +20,7 @@ export const mockTargets: Target[] = [
     verified: true,
     verified_at: "2026-12-18T11:00:00Z",
     created_at: "2026-12-18T10:00:00Z",
+    latest_scan: completedScan,
     verification: {
       record_type: "TXT",
       record_name: "_saturn-verify.www.example.com",
@@ -20,6 +33,7 @@ export const mockTargets: Target[] = [
     verified: false,
     verified_at: null,
     created_at: "2026-12-17T09:30:00Z",
+    latest_scan: null,
     verification: {
       record_type: "TXT",
       record_name: "_saturn-verify.shop.example.org",

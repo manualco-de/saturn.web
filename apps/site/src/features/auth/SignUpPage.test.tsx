@@ -41,6 +41,8 @@ describe("SignUpPage", () => {
     expect(body).toEqual({
       email: "owner@example.com",
       password: "a-long-enough-password",
+      accepted_terms: true,
+      terms_version: "pending",
     });
   });
 
