@@ -52,4 +52,23 @@ describe("TextField", () => {
       "password",
     );
   });
+
+  it("toggles a password between hidden and visible", () => {
+    render(<TextField label="Password" type="password" />);
+    const input = screen.getByLabelText("Password");
+    fireEvent.click(screen.getByRole("button", { name: "Show password" }));
+    expect(input).toHaveAttribute("type", "text");
+    fireEvent.click(screen.getByRole("button", { name: "Hide password" }));
+    expect(input).toHaveAttribute("type", "password");
+  });
+
+  it("has no show/hide button for other types", () => {
+    render(<TextField label="Email" type="email" />);
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("uses the mono font when asked", () => {
+    render(<TextField label="Host" mono />);
+    expect(screen.getByLabelText("Host")).toHaveClass("font-mono");
+  });
 });

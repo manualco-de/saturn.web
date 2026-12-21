@@ -14,3 +14,5 @@ export const Medium: Story = {};
 export const Small: Story = { args: { size: "sm" } };
 
 export const CustomLabel: Story = { args: { label: "Scanning your site" } };
+
+export const Large: Story = { args: { size: "lg" } };

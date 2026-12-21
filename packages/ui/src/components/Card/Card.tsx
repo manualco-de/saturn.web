@@ -5,16 +5,19 @@ export type CardProps = Omit<HTMLAttributes<HTMLDivElement>, "title"> & {
   title?: string;
   actions?: ReactNode;
   footer?: ReactNode;
+  headingLevel?: 2 | 3;
 };
 
 export function Card({
   title,
   actions,
   footer,
+  headingLevel = 2,
   children,
   className,
   ...nativeProps
 }: CardProps) {
+  const Heading = `h${headingLevel}` as const;
   return (
     <div
       {...nativeProps}
@@ -25,7 +28,9 @@ export function Card({
     >
       {(title || actions) && (
         <div className="flex items-center justify-between gap-2">
-          {title && <h3 className="text-lg font-semibold">{title}</h3>}
+          {title && (
+            <Heading className="text-xl font-semibold">{title}</Heading>
+          )}
           {actions}
         </div>
       )}

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { CodeBlock } from "./CodeBlock";
 
@@ -26,5 +26,21 @@ describe("CodeBlock", () => {
     expect(screen.getByText("x").closest("pre")).toHaveClass(
       "whitespace-pre-wrap",
     );
+  });
+
+  it("collapses to the given lines and expands on click", () => {
+    render(<CodeBlock value={"one\ntwo\nthree"} collapsedLines={1} />);
+    expect(screen.queryByText(/two/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Show all" }));
+    expect(screen.getByText(/two/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Show less" }));
+    expect(screen.queryByText(/two/)).not.toBeInTheDocument();
+  });
+
+  it("has no toggle when the value fits", () => {
+    render(<CodeBlock value="one" collapsedLines={3} />);
+    expect(
+      screen.queryByRole("button", { name: "Show all" }),
+    ).not.toBeInTheDocument();
   });
 });

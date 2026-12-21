@@ -19,4 +19,12 @@ describe("PageHeader", () => {
       screen.getByRole("button", { name: "Add target" }),
     ).toBeInTheDocument();
   });
+
+  it("renders breadcrumbs and a mono title", () => {
+    render(
+      <PageHeader title="example.com" mono breadcrumbs={<nav>Sites</nav>} />,
+    );
+    expect(screen.getByText("Sites")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveClass("font-mono");
+  });
 });

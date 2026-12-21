@@ -9,15 +9,16 @@ const base =
   "disabled:cursor-not-allowed disabled:opacity-50";
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: "bg-primary text-primary-content hover:opacity-90",
-  secondary: "border border-border bg-surface text-content hover:bg-border",
+  primary: "bg-primary text-primary-content hover:bg-primary-hover",
+  secondary:
+    "border border-border-strong bg-surface text-content hover:bg-surface-sunken",
   danger: "bg-danger text-primary-content hover:opacity-90",
-  ghost: "bg-transparent text-content hover:bg-surface",
+  ghost: "bg-transparent text-content hover:bg-surface-sunken",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "px-3 py-1 text-sm",
-  md: "px-4 py-2 text-base",
+  sm: "h-8 px-3 text-sm",
+  md: "h-10 px-4 text-base",
 };
 
 export type ButtonClassOptions = {

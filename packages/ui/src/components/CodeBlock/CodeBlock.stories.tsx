@@ -26,3 +26,11 @@ export const LongWrappedPrompt: Story = {
       "Add a Content-Security-Policy header to every response of this application. Start with default-src 'self', list each external script and style source you find in the templates, and report any inline script that needs a nonce before you change anything.",
   },
 };
+
+export const Collapsed: Story = {
+  args: {
+    label: "Response headers",
+    collapsedLines: 2,
+    value: "Server: nginx\nX-Frame-Options: DENY\nVia: 1.1 proxy\nAge: 12",
+  },
+};

@@ -12,4 +12,9 @@ describe("Spinner", () => {
     render(<Spinner />);
     expect(screen.getByRole("status")).toHaveTextContent("Loading");
   });
+
+  it("accepts the lg size and stays a status", () => {
+    render(<Spinner size="lg" />);
+    expect(screen.getByRole("status")).toBeInTheDocument();
+  });
 });

@@ -25,4 +25,15 @@ describe("Card", () => {
     expect(screen.getByText("Body")).toBeInTheDocument();
     expect(screen.queryByRole("heading")).not.toBeInTheDocument();
   });
+
+  it("renders an h2 by default and an h3 when asked", () => {
+    const { rerender } = render(<Card title="Summary">Body</Card>);
+    expect(screen.getByRole("heading", { level: 2 })).toBeInTheDocument();
+    rerender(
+      <Card title="Summary" headingLevel={3}>
+        Body
+      </Card>,
+    );
+    expect(screen.getByRole("heading", { level: 3 })).toBeInTheDocument();
+  });
 });

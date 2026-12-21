@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Button } from "../Button/Button";
 import { Alert } from "./Alert";
 
 const meta = {
@@ -21,3 +22,10 @@ export const Danger: Story = {
   args: { tone: "danger", children: "We could not reach your site." },
 };
 export const WithTitle: Story = { args: { title: "Scan queued" } };
+export const WithActions: Story = {
+  args: {
+    tone: "danger",
+    title: "Scan failed",
+    actions: <Button size="sm">Try again</Button>,
+  },
+};

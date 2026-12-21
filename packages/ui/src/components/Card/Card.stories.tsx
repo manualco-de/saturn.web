@@ -26,3 +26,7 @@ export const Full: Story = {
     footer: "Last scanned 2 hours ago",
   },
 };
+
+export const NestedHeading: Story = {
+  args: { title: "Details", headingLevel: 3 },
+};
