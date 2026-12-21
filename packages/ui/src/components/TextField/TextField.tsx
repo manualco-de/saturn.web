@@ -1,6 +1,7 @@
 import { EyeIcon, EyeSlashIcon } from "@phosphor-icons/react";
-import { forwardRef, useId, useState, type InputHTMLAttributes } from "react";
+import { forwardRef, useState, type InputHTMLAttributes } from "react";
 import { cn } from "../../lib/cn";
+import { useFieldDescription } from "../../lib/useFieldDescription";
 
 export type TextFieldProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -28,26 +29,25 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
     ref,
   ) {
     const [revealed, setRevealed] = useState(false);
-    const generatedId = useId();
-    const inputId = id ?? generatedId;
-    const hintId = `${inputId}-hint`;
-    const errorId = `${inputId}-error`;
-    const describedBy =
-      [hint && hintId, error && errorId].filter(Boolean).join(" ") || undefined;
+    const { fieldId, hintId, errorId, describedBy } = useFieldDescription({
+      id,
+      hint,
+      error,
+    });
 
     const isPassword = type === "password";
     const ToggleIcon = revealed ? EyeSlashIcon : EyeIcon;
 
     return (
       <div className="flex flex-col gap-1">
-        <label htmlFor={inputId} className="text-sm font-medium text-content">
+        <label htmlFor={fieldId} className="text-sm font-medium text-content">
           {label}
         </label>
         <div className="relative">
           <input
             {...nativeProps}
             ref={ref}
-            id={inputId}
+            id={fieldId}
             type={isPassword && revealed ? "text" : type}
             aria-invalid={error ? true : undefined}
             aria-describedby={describedBy}
