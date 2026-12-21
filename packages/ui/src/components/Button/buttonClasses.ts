@@ -1,10 +1,10 @@
 import { cn } from "../../lib/cn";
 
 export type ButtonVariant = "primary" | "secondary" | "danger" | "ghost";
-export type ButtonSize = "sm" | "md";
+export type ButtonSize = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-md font-medium " +
+  "inline-flex items-center justify-center gap-2 rounded-md text-base font-medium " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring " +
   "disabled:cursor-not-allowed disabled:opacity-50";
 
@@ -17,8 +17,9 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-sm",
-  md: "h-10 px-4 text-base",
+  sm: "h-7 px-2.5",
+  md: "h-8 px-3",
+  lg: "h-10 px-4",
 };
 
 export type ButtonClassOptions = {

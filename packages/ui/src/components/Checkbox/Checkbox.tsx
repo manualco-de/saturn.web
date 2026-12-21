@@ -33,14 +33,14 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
             aria-invalid={error ? true : undefined}
             aria-describedby={describedBy}
             className={cn(
-              "mt-0.5 h-5 w-5 shrink-0 rounded-sm border bg-surface accent-primary",
+              "mt-0.5 h-4 w-4 shrink-0 rounded-sm border bg-surface accent-primary",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
               "disabled:cursor-not-allowed disabled:opacity-50",
               error ? "border-danger" : "border-border-strong",
               className,
             )}
           />
-          <label htmlFor={fieldId} className="text-sm text-content">
+          <label htmlFor={fieldId} className="text-base text-content">
             {label}
           </label>
         </div>

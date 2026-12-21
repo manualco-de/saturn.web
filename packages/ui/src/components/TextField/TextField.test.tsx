@@ -71,4 +71,22 @@ describe("TextField", () => {
     render(<TextField label="Host" mono />);
     expect(screen.getByLabelText("Host")).toHaveClass("font-mono");
   });
+
+  it("keeps label, hint, error and password reveal at the lg size", () => {
+    render(
+      <TextField
+        label="Password"
+        type="password"
+        fieldSize="lg"
+        hint="Min 12"
+        error="Too short"
+      />,
+    );
+    const input = screen.getByLabelText("Password");
+    expect(input).toHaveClass("h-10");
+    expect(screen.getByText("Min 12")).toBeInTheDocument();
+    expect(screen.getByText("Too short")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Show password" }));
+    expect(input).toHaveAttribute("type", "text");
+  });
 });

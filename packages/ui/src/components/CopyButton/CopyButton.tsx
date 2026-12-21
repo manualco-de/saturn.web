@@ -23,7 +23,7 @@ const feedback = {
 export function CopyButton({
   text,
   label = "Copy",
-  variant = "secondary",
+  variant = "ghost",
   size = "sm",
   ...buttonProps
 }: CopyButtonProps) {
