@@ -1,6 +1,7 @@
-import { Logo, PublicShell, buttonClasses } from "@saturn/ui";
+import { PublicShell, buttonClasses } from "@saturn/ui";
 import { Link, Outlet } from "react-router-dom";
 import { useMe } from "../features/auth/hooks";
+import { BrandLink } from "./BrandLink";
 import { SiteFooter } from "./SiteFooter";
 
 function PublicActions() {
@@ -35,11 +36,7 @@ function PublicActions() {
 export function PublicLayout() {
   return (
     <PublicShell
-      brand={
-        <Link to="/" aria-label="Saturn home">
-          <Logo />
-        </Link>
-      }
+      brand={<BrandLink />}
       actions={<PublicActions />}
       footer={<SiteFooter />}
       width="prose"

@@ -1,6 +1,7 @@
-import { AuthLayout, Logo } from "@saturn/ui";
+import { AuthLayout } from "@saturn/ui";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { BrandLink } from "../../layout/BrandLink";
 
 const TAGLINE = "See what your site shows the internet.";
 const FACTS = [
@@ -13,11 +14,7 @@ const FACTS = [
 export function AuthPage({ children }: { children: ReactNode }) {
   return (
     <AuthLayout
-      brand={
-        <Link to="/" aria-label="Saturn home">
-          <Logo />
-        </Link>
-      }
+      brand={<BrandLink />}
       tagline={TAGLINE}
       facts={FACTS}
       footer={

@@ -54,6 +54,15 @@ describe("RequireAuth", () => {
     expect(screen.getByText("owner@example.com")).toBeInTheDocument();
   });
 
+  it("marks the Sites link as the current page on /targets", async () => {
+    renderGuarded("/targets");
+
+    expect(await screen.findByRole("link", { name: "Sites" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+  });
+
   it("shows the Admin link to an admin", async () => {
     signedInAs({ is_admin: true });
     renderGuarded();
