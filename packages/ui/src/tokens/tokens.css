@@ -1,4 +1,5 @@
 /* The only place colour, spacing, radius and font values are declared.
+   The type scale sits one step below Tailwind's: text-base is 14px.
    Each colour is light-dark(light value, dark value), so components use one
    semantic token and never carry theme-specific code. The theme follows
    data-theme on any element, or prefers-color-scheme when none is set. */
@@ -23,23 +24,23 @@
 @theme {
   --color-*: initial;
 
-  --color-canvas: light-dark(#f7f8f9, #1e1e1e);
+  --color-canvas: light-dark(#ffffff, #1e1e1e);
   --color-surface: light-dark(#ffffff, #252526);
-  --color-surface-sunken: light-dark(#f1f2f4, #181818);
-  --color-border: light-dark(#dcdfe4, #3c3c3c);
-  --color-border-strong: light-dark(#7a869a, #7a7a7a);
-  --color-content: light-dark(#172b4d, #d4d4d4);
-  --color-content-muted: light-dark(#505f79, #a0a0a0);
+  --color-surface-subtle: light-dark(#f5f5f5, #2a2a2a);
+  --color-surface-strong: light-dark(#ebebeb, #333333);
+  --color-border: light-dark(#e0e0e0, #3c3c3c);
+  --color-border-strong: light-dark(#8a8a8a, #7a7a7a);
+  --color-content: light-dark(#1f1f1f, #d4d4d4);
+  --color-content-muted: light-dark(#666666, #a0a0a0);
   --color-primary: #235ca6;
   --color-primary-hover: light-dark(#1c4a87, #2b6bbd);
   --color-primary-subtle: light-dark(#e9f0fa, #1f2f45);
   --color-primary-content: #ffffff;
   --color-link: light-dark(#235ca6, #6ea8ea);
   --color-focus-ring: light-dark(#235ca6, #6ea8ea);
-  --color-brand-panel: light-dark(#235ca6, #181818);
-  --color-brand-panel-content: light-dark(#ffffff, #d4d4d4);
+  --color-backdrop: light-dark(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.6));
 
-  --color-success: light-dark(#15803d, #4ade80);
+  --color-success: light-dark(#147a3a, #4ade80);
   --color-warning: light-dark(#b45309, #fbbf24);
   --color-danger: light-dark(#b91c1c, #f87171);
   --color-info: light-dark(#0369a1, #38bdf8);
@@ -63,28 +64,34 @@
   --color-grade-f: light-dark(#b91c1c, #f87171);
 
   --spacing: 0.25rem;
-  --container-page: 72rem;
+  --container-page: 80rem;
   --container-prose: 44rem;
-  --container-form: 26rem;
+  --container-form: 24rem;
+  --container-nav: 15rem;
 
-  --radius-sm: 0.1875rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.625rem;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.5rem;
   --radius-full: 9999px;
 
-  --shadow-raised: 0 1px 3px light-dark(rgb(23 43 77 / 0.08), transparent);
-  --shadow-overlay: 0 8px 24px
-    light-dark(rgb(23 43 77 / 0.16), rgb(0 0 0 / 0.5));
+  --shadow-overlay: 0 8px 24px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5));
 
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono:
     "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.125rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.25rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.5rem;
   --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
   --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 2.5rem;
 }

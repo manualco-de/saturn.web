@@ -36,7 +36,7 @@ export function CodeBlock({
     <div
       {...nativeProps}
       className={cn(
-        "flex flex-col gap-2 rounded-md border border-border bg-surface-sunken p-3 text-content",
+        "flex flex-col gap-2 rounded-md border border-border bg-surface-subtle p-3 text-content",
         className,
       )}
     >

@@ -8,7 +8,7 @@ export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
 };
 
 const toneClasses: Record<BadgeTone, string> = {
-  neutral: "bg-surface-sunken text-content-muted",
+  neutral: "bg-surface-subtle text-content-muted",
   info: "bg-info-subtle text-info",
   success: "bg-success-subtle text-success",
   warning: "bg-warning-subtle text-warning",
