@@ -27,6 +27,10 @@ export const Full: Story = {
   },
 };
 
+export const Flush: Story = {
+  args: { title: "Sites", flush: true, children: "Table or list content" },
+};
+
 export const NestedHeading: Story = {
   args: { title: "Details", headingLevel: 3 },
 };

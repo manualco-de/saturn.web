@@ -26,6 +26,23 @@ describe("Card", () => {
     expect(screen.queryByRole("heading")).not.toBeInTheDocument();
   });
 
+  it("renders children of a flush card", () => {
+    render(<Card flush>Table</Card>);
+    expect(screen.getByText("Table")).toBeInTheDocument();
+  });
+
+  it("keeps the heading level with title and actions", () => {
+    render(
+      <Card title="Sites" actions={<button>Add</button>} headingLevel={3}>
+        Body
+      </Card>,
+    );
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Sites" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Add" })).toBeInTheDocument();
+  });
+
   it("renders an h2 by default and an h3 when asked", () => {
     const { rerender } = render(<Card title="Summary">Body</Card>);
     expect(screen.getByRole("heading", { level: 2 })).toBeInTheDocument();

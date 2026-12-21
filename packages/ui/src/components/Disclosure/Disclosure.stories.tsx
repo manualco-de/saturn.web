@@ -15,5 +15,3 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const OpenByDefault: Story = { args: { defaultOpen: true } };
-export const SeverityEdge: Story = { args: { edge: "high" } };
-export const ToneEdge: Story = { args: { edge: "success" } };

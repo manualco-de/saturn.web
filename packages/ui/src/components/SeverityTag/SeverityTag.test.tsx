@@ -14,4 +14,9 @@ describe("SeverityTag", () => {
     render(<SeverityTag severity={severity} />);
     expect(screen.getByText(label)).toBeInTheDocument();
   });
+
+  it("is not uppercase", () => {
+    render(<SeverityTag severity="high" />);
+    expect(screen.getByText("High")).not.toHaveClass("uppercase");
+  });
 });

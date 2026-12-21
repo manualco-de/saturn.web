@@ -11,7 +11,7 @@ export function Skeleton({ lines = 1, className }: SkeletonProps) {
       {Array.from({ length: lines }, (_, index) => (
         <div
           key={index}
-          className="h-4 rounded-sm bg-surface-subtle motion-safe:animate-pulse"
+          className="h-4 rounded-md bg-surface-strong motion-safe:animate-pulse"
         />
       ))}
     </div>

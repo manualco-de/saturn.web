@@ -90,7 +90,6 @@ export {
 } from "./components/DefinitionList/DefinitionList";
 export {
   Disclosure,
-  type DisclosureEdge,
   type DisclosureProps,
 } from "./components/Disclosure/Disclosure";
 export { Prose, type ProseProps } from "./components/Prose/Prose";

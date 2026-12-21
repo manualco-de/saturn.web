@@ -8,7 +8,7 @@ export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
 };
 
 const toneClasses: Record<BadgeTone, string> = {
-  neutral: "bg-surface-subtle text-content-muted",
+  neutral: "bg-surface-strong text-content",
   info: "bg-info-subtle text-info",
   success: "bg-success-subtle text-success",
   warning: "bg-warning-subtle text-warning",
@@ -25,7 +25,7 @@ export function Badge({
     <span
       {...nativeProps}
       className={cn(
-        "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium",
+        "inline-flex h-5 items-center rounded-md px-2 text-xs font-medium",
         toneClasses[tone],
         className,
       )}

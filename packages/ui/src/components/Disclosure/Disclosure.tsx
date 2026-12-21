@@ -1,8 +1,6 @@
+import { CaretRightIcon } from "@phosphor-icons/react";
 import type { DetailsHTMLAttributes, ReactNode } from "react";
 import { cn } from "../../lib/cn";
-import type { Severity, Tone } from "../../types";
-
-export type DisclosureEdge = Severity | Tone;
 
 export type DisclosureProps = Omit<
   DetailsHTMLAttributes<HTMLDetailsElement>,
@@ -10,25 +8,11 @@ export type DisclosureProps = Omit<
 > & {
   summary: ReactNode;
   defaultOpen?: boolean;
-  edge?: DisclosureEdge;
-};
-
-// "info" exists as both a severity and a tone; both use the tone colour.
-const edgeClasses: Record<DisclosureEdge, string> = {
-  critical: "border-l-severity-critical",
-  high: "border-l-severity-high",
-  medium: "border-l-severity-medium",
-  low: "border-l-severity-low",
-  info: "border-l-info",
-  success: "border-l-success",
-  warning: "border-l-warning",
-  danger: "border-l-danger",
 };
 
 export function Disclosure({
   summary,
   defaultOpen,
-  edge,
   children,
   className,
   ...nativeProps
@@ -38,15 +22,19 @@ export function Disclosure({
       {...nativeProps}
       open={defaultOpen}
       className={cn(
-        "rounded-lg border border-border bg-surface text-content",
-        edge && ["border-l-3", edgeClasses[edge]],
+        "group rounded-md border border-border bg-canvas text-content",
         className,
       )}
     >
-      <summary className="cursor-pointer p-4 font-semibold focus-visible:outline-2 focus-visible:outline-focus-ring">
+      <summary className="flex cursor-pointer list-none items-center gap-2 rounded-md bg-surface-subtle px-4 py-3 font-medium focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden">
+        <CaretRightIcon
+          size={14}
+          aria-hidden
+          className="shrink-0 text-content-muted transition-transform group-open:rotate-90"
+        />
         {summary}
       </summary>
-      <div className="px-4 pb-4">{children}</div>
+      <div className="border-t border-border p-4">{children}</div>
     </details>
   );
 }
