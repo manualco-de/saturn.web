@@ -10,6 +10,13 @@ describe("ScoreBadge", () => {
     ).toBeInTheDocument();
   });
 
+  it("renders grade E with its own accessible name", () => {
+    render(<ScoreBadge grade="E" score={55} />);
+    expect(
+      screen.getByRole("img", { name: "Grade E, 55 out of 100" }),
+    ).toHaveClass("text-grade-e");
+  });
+
   it("colours the badge by its grade token", () => {
     render(<ScoreBadge grade="F" score={12} size="lg" />);
     expect(screen.getByRole("img")).toHaveClass("text-grade-f");

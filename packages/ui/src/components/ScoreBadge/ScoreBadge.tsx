@@ -15,6 +15,7 @@ const gradeClasses: Record<Grade, string> = {
   B: "border-grade-b text-grade-b",
   C: "border-grade-c text-grade-c",
   D: "border-grade-d text-grade-d",
+  E: "border-grade-e text-grade-e",
   F: "border-grade-f text-grade-f",
 };
 
