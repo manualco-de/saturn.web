@@ -19,10 +19,42 @@ const submit = (hostname: string) => {
   fireEvent.change(screen.getByLabelText("Hostname"), {
     target: { value: hostname },
   });
-  fireEvent.click(screen.getByRole("button", { name: "Add target" }));
+  fireEvent.click(screen.getByRole("checkbox"));
+  fireEvent.click(screen.getByRole("button", { name: "Add site" }));
 };
 
+const errorAnswer = (
+  status: number,
+  code: string,
+  message: string,
+  fields = null,
+) =>
+  http.post("/api/targets", () =>
+    HttpResponse.json({ error: { code, message, fields } }, { status }),
+  );
+
 describe("AddTargetPage", () => {
+  it("asks for the authority confirmation and sends no request without it", () => {
+    let requested = false;
+    server.use(
+      http.post("/api/targets", () => {
+        requested = true;
+        return new HttpResponse(null, { status: 500 });
+      }),
+    );
+    renderPage();
+    fireEvent.change(screen.getByLabelText("Hostname"), {
+      target: { value: "www.example.com" },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Add site" }));
+
+    expect(
+      screen.getByText("Confirm you are authorised to add this site."),
+    ).toBeInTheDocument();
+    expect(requested).toBe(false);
+  });
+
   it("posts the hostname as typed and opens the new target", async () => {
     let body: unknown;
     server.use(
@@ -57,31 +89,29 @@ describe("AddTargetPage", () => {
   });
 
   it("shows target_exists on the hostname field", async () => {
-    server.use(
-      http.post("/api/targets", () =>
-        HttpResponse.json(
-          {
-            error: {
-              code: "target_exists",
-              message: "You already added this target.",
-              fields: null,
-            },
-          },
-          { status: 409 },
-        ),
-      ),
-    );
+    server.use(errorAnswer(409, "target_exists", "Exists."));
     renderPage();
 
     submit("www.example.com");
 
     expect(
-      await screen.findByText("You already added this target."),
+      await screen.findByText("You have already added this site."),
     ).toBeInTheDocument();
     expect(screen.getByLabelText("Hostname")).toHaveAttribute(
       "aria-invalid",
       "true",
     );
+  });
+
+  it("shows hostname_blocked on the hostname field", async () => {
+    server.use(errorAnswer(422, "hostname_blocked", "Blocked."));
+    renderPage();
+
+    submit("localhost");
+
+    expect(
+      await screen.findByText("This site cannot be scanned with Saturn."),
+    ).toBeInTheDocument();
   });
 
   it("shows invalid_hostname on the hostname field", async () => {
