@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "../../lib/cn";
 
 export type BreadcrumbsProps = {
   items: ReactNode[];
@@ -14,10 +15,17 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
             <li
               key={index}
               aria-current={isLast ? "page" : undefined}
-              className="flex items-center gap-2"
+              className={cn(
+                "flex items-center gap-2",
+                isLast ? "font-medium text-content" : "[&_a]:no-underline",
+              )}
             >
               {item}
-              {!isLast && <span aria-hidden="true">/</span>}
+              {!isLast && (
+                <span aria-hidden="true" className="text-border-strong">
+                  /
+                </span>
+              )}
             </li>
           );
         })}

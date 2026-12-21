@@ -18,7 +18,7 @@ describe("ScoreBadge", () => {
   });
 
   it("colours the badge by its grade token", () => {
-    render(<ScoreBadge grade="F" score={12} size="lg" />);
+    render(<ScoreBadge grade="F" score={12} />);
     expect(screen.getByRole("img")).toHaveClass("text-grade-f");
   });
 });

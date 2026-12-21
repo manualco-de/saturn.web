@@ -36,13 +36,13 @@ export function CodeBlock({
     <div
       {...nativeProps}
       className={cn(
-        "flex flex-col gap-2 rounded-md border border-border bg-surface-subtle p-3 text-content",
+        "flex flex-col rounded-md border border-border bg-surface-subtle text-content",
         className,
       )}
     >
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-1">
         {label ? (
-          <span className="text-sm font-semibold">{label}</span>
+          <span className="text-sm font-medium">{label}</span>
         ) : (
           <span />
         )}
@@ -51,7 +51,7 @@ export function CodeBlock({
       <pre
         tabIndex={0}
         className={cn(
-          "font-mono text-sm",
+          "p-3 font-mono text-sm",
           wrap ? "whitespace-pre-wrap break-words" : "overflow-x-auto",
         )}
       >
@@ -61,7 +61,7 @@ export function CodeBlock({
         <Button
           variant="ghost"
           size="sm"
-          className="self-start"
+          className="m-3 mt-0 self-start"
           aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}
         >

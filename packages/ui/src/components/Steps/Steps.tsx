@@ -1,4 +1,4 @@
-import { CheckCircleIcon } from "@phosphor-icons/react";
+import { CheckIcon } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
 
@@ -37,18 +37,18 @@ export function Steps({
             <span
               aria-hidden
               className={cn(
-                "flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
+                "flex size-5 shrink-0 items-center justify-center rounded-md text-xs font-medium",
                 isDone && "text-success",
                 isCurrent && "bg-primary text-primary-content",
                 !isDone &&
                   !isCurrent &&
-                  "border border-border-strong text-content-muted",
+                  "border border-border text-content-muted",
               )}
             >
-              {isDone ? <CheckCircleIcon size={24} weight="fill" /> : index + 1}
+              {isDone ? <CheckIcon size={16} weight="bold" /> : index + 1}
             </span>
             <div className="flex flex-col gap-1">
-              <p className="text-sm font-semibold">{item.title}</p>
+              <p className="text-base font-medium">{item.title}</p>
               {item.content && (
                 <div className="text-sm text-content-muted">{item.content}</div>
               )}

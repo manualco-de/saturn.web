@@ -51,7 +51,7 @@ export function ScanPage() {
         (scan.report ? (
           <ScanReport report={scan.report} />
         ) : (
-          <ScanScore scan={scan} size="lg" />
+          <ScanScore scan={scan} />
         ))}
     </div>
   );
