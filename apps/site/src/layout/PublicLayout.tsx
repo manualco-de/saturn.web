@@ -1,7 +1,7 @@
-import { buttonClasses } from "@saturn/ui";
+import { Logo, PublicShell, buttonClasses } from "@saturn/ui";
 import { Link, Outlet } from "react-router-dom";
 import { useMe } from "../features/auth/hooks";
-import { SiteShell } from "./SiteShell";
+import { SiteFooter } from "./SiteFooter";
 
 function PublicActions() {
   const { data: user, isPending } = useMe();
@@ -34,8 +34,17 @@ function PublicActions() {
 
 export function PublicLayout() {
   return (
-    <SiteShell width="prose" userSlot={<PublicActions />}>
+    <PublicShell
+      brand={
+        <Link to="/" aria-label="Saturn home">
+          <Logo />
+        </Link>
+      }
+      actions={<PublicActions />}
+      footer={<SiteFooter />}
+      width="prose"
+    >
       <Outlet />
-    </SiteShell>
+    </PublicShell>
   );
 }

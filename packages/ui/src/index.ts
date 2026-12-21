@@ -22,6 +22,14 @@ export {
 } from "./components/Alert/Alert";
 export { AppShell, type AppShellProps } from "./components/AppShell/AppShell";
 export {
+  navItemClasses,
+  type NavItemClassOptions,
+} from "./components/AppShell/navItemClasses";
+export {
+  PublicShell,
+  type PublicShellProps,
+} from "./components/PublicShell/PublicShell";
+export {
   PageHeader,
   type PageHeaderProps,
 } from "./components/PageHeader/PageHeader";
