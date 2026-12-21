@@ -1,20 +1,15 @@
 import { http, HttpResponse } from "msw";
-import type { Report, ScanDetail, ScanSummary } from "../../api/types";
-import { getMockTarget } from "./targets";
+import type {
+  Report,
+  ScanDetail,
+  ScanQuota,
+  ScanSummary,
+} from "../../api/types";
+import { completedScan, getMockTarget } from "./targets";
 
 const verifiedTarget = getMockTarget("www.example.com");
 
-export const completedScan: ScanSummary = {
-  id: "9a8b7c6d-5e4f-4a3b-2c1d-0e9f8a7b6c5d",
-  target_id: verifiedTarget.id,
-  tier: "passive",
-  status: "completed",
-  score: 42,
-  grade: "F",
-  created_at: "2026-12-18T10:05:00Z",
-  started_at: "2026-12-18T10:05:05Z",
-  finished_at: "2026-12-18T10:06:10Z",
-};
+export { completedScan };
 
 export const completedReport: Report = {
   score: 42,
@@ -54,6 +49,7 @@ export const completedReport: Report = {
       ],
     },
   ],
+  incomplete_checks: [],
   combined_fix_prompt:
     "My site at https://www.example.com has these security issues, listed from most to least severe. Fix each one:\n1. ...",
 };
@@ -72,6 +68,13 @@ export const failedScan: ScanSummary = {
 
 export const mockScans: ScanSummary[] = [completedScan, failedScan];
 
+export const unlimitedQuota: ScanQuota = {
+  limit: null,
+  used: 0,
+  remaining: null,
+  resets_at: "2027-01-01T00:00:00Z",
+};
+
 const toDetail = (scan: ScanSummary): ScanDetail => ({
   ...scan,
   hostname: verifiedTarget.hostname,
@@ -83,6 +86,7 @@ const errorResponse = (status: number, code: string, message: string) =>
   HttpResponse.json({ error: { code, message, fields: null } }, { status });
 
 export const scansHandlers = [
+  http.get("/api/scan-quota", () => HttpResponse.json(unlimitedQuota)),
   http.get("/api/targets/:id/scans", ({ params }) =>
     HttpResponse.json(mockScans.filter((scan) => scan.target_id === params.id)),
   ),

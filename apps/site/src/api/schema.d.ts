@@ -65,6 +65,12 @@ export interface paths {
                     "application/json": {
                         email: string;
                         password: string;
+                        /**
+                         * @description Must be `true`.
+                         * @enum {boolean}
+                         */
+                        accepted_terms: true;
+                        terms_version: string;
                     };
                 };
             };
@@ -81,7 +87,7 @@ export interface paths {
                         };
                     };
                 };
-                /** @description `validation_error` with `fields` set. */
+                /** @description `validation_error` with `fields` set (`accepted_terms` when missing or false). */
                 422: {
                     headers: {
                         [name: string]: unknown;
@@ -406,6 +412,11 @@ export interface paths {
                     "application/json": {
                         /** @description A hostname or URL; it is normalised. */
                         hostname: string;
+                        /**
+                         * @description Must be `true`.
+                         * @enum {boolean}
+                         */
+                        authority_confirmed: true;
                     };
                 };
             };
@@ -437,7 +448,7 @@ export interface paths {
                         "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
-                /** @description `invalid_hostname` with `fields.hostname`. */
+                /** @description `validation_error` with `fields.authority_confirmed` when missing or false; `invalid_hostname` with `fields.hostname`; `hostname_blocked`. */
                 422: {
                     headers: {
                         [name: string]: unknown;
@@ -710,7 +721,7 @@ export interface paths {
                         "application/json": components["schemas"]["ErrorResponse"];
                     };
                 };
-                /** @description `target_not_verified` or `scan_in_progress` (the user already has a queued or running scan). */
+                /** @description `target_not_verified` or `scan_in_progress` (the user already has a queued or running scan). Also `hostname_blocked`. */
                 409: {
                     headers: {
                         [name: string]: unknown;
@@ -994,6 +1005,322 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/auth/resend-verification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resend the verification email */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        email: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Always sent; an email goes out only when the account exists and is not verified. */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {string} */
+                            status: "verification_sent";
+                        };
+                    };
+                };
+                /** @description `validation_error`. */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description `rate_limited` with a `Retry-After` header. */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/forgot-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Request a password reset email */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        email: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Always sent; an email goes out only when the account exists. The link is valid for 1 hour. */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {string} */
+                            status: "reset_sent";
+                        };
+                    };
+                };
+                /** @description `validation_error`. */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description `rate_limited` with a `Retry-After` header. */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/reset-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Set a new password with a reset token */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        token: string;
+                        password: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Password set, email marked verified, refresh tokens revoked. The user is not logged in. */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {string} */
+                            status: "password_reset";
+                        };
+                    };
+                };
+                /** @description `invalid_token`: expired, tampered, wrong purpose, already used or unknown user. */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description `validation_error`. */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description `rate_limited`. */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/scan-quota": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The user's monthly scan quota */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The quota. */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ScanQuota"];
+                    };
+                };
+                /** @description `not_authenticated`. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/pentest-enquiries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send a penetration test enquiry */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        email: string;
+                        message: string;
+                        company?: string;
+                        hostname?: string;
+                        /**
+                         * Format: uuid
+                         * @description Stored only when the scan belongs to the signed-in user, otherwise dropped without an error.
+                         */
+                        scan_id?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Stored and emailed. No session needed. */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {string} */
+                            status: "received";
+                        };
+                    };
+                };
+                /** @description `validation_error` with `fields`. */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+                /** @description `rate_limited`: 5 per hour per IP. */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1036,6 +1363,8 @@ export interface components {
             /** Format: date-time */
             created_at: string;
             verification: components["schemas"]["TargetVerification"];
+            /** @description The target's most recent scan, or `null` when it has none. */
+            latest_scan?: components["schemas"]["ScanSummary"] | null;
         };
         ScanSummary: {
             /** Format: uuid */
@@ -1113,6 +1442,8 @@ export interface components {
             findings: components["schemas"]["Finding"][];
             /** @description Empty when there are no findings. */
             combined_fix_prompt: string;
+            /** @description Checks that did not complete. Empty when every check completed, and for scans made before this field existed. */
+            incomplete_checks?: components["schemas"]["IncompleteCheck"][];
         };
         CheckItem: {
             key: string;
@@ -1151,6 +1482,24 @@ export interface components {
             created: string[];
             updated: string[];
             unchanged: string[];
+        };
+        IncompleteCheck: {
+            check_key: string;
+            title: string;
+            category: string;
+        };
+        ScanQuota: {
+            /** @description `null` when no monthly limit is configured. */
+            limit: number | null;
+            /** @description Scans created since the start of the current UTC month. */
+            used: number;
+            /** @description `null` when no monthly limit is configured. */
+            remaining: number | null;
+            /**
+             * Format: date-time
+             * @description Start of the next UTC month.
+             */
+            resets_at: string;
         };
     };
     responses: never;

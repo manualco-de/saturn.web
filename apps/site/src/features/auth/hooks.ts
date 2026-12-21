@@ -5,10 +5,18 @@ import type { User } from "../../api/types";
 
 type Credentials = { email: string; password: string };
 
+// The sign-up page has no terms checkbox until SAT-103, which removes this.
+const TEMPORARY_TERMS = {
+  accepted_terms: true,
+  terms_version: "pending",
+} as const;
+
 export const useRegister = () =>
   useMutation({
     mutationFn: (credentials: Credentials) =>
-      apiPost("/api/auth/register", { body: credentials }),
+      apiPost("/api/auth/register", {
+        body: { ...credentials, ...TEMPORARY_TERMS },
+      }),
   });
 
 export const useVerifyEmail = () =>

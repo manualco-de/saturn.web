@@ -50,7 +50,10 @@ describe("AddTargetPage", () => {
     submit("https://Example.com");
 
     expect(await screen.findByText("Target page")).toBeInTheDocument();
-    expect(body).toEqual({ hostname: "https://Example.com" });
+    expect(body).toEqual({
+      hostname: "https://Example.com",
+      authority_confirmed: true,
+    });
   });
 
   it("shows target_exists on the hostname field", async () => {
