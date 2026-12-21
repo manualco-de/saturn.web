@@ -34,7 +34,7 @@ export function AuthLayout({
 }: AuthLayoutProps) {
   return (
     <div className="flex min-h-screen flex-col bg-canvas font-sans text-content lg:flex-row">
-      <aside className="relative overflow-hidden bg-brand-panel px-6 py-4 text-brand-panel-content lg:flex lg:w-5/12 lg:flex-col lg:justify-between lg:p-12">
+      <aside className="relative overflow-hidden bg-surface-subtle px-6 py-4 text-content lg:flex lg:w-5/12 lg:flex-col lg:justify-between lg:p-12">
         <div className="relative font-semibold">{brand}</div>
         <div className="relative hidden lg:block">
           <p className="text-3xl font-semibold">{tagline}</p>

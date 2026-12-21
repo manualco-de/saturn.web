@@ -3,7 +3,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 const colours = [
   "bg-canvas",
   "bg-surface",
-  "bg-surface-sunken",
+  "bg-surface-subtle",
+  "bg-surface-strong",
   "bg-border",
   "bg-border-strong",
   "bg-content",
@@ -11,7 +12,7 @@ const colours = [
   "bg-primary",
   "bg-primary-hover",
   "bg-primary-subtle",
-  "bg-brand-panel",
+  "bg-backdrop",
   "bg-link",
   "bg-focus-ring",
   "bg-success",
@@ -39,7 +40,7 @@ const spacing = ["w-1", "w-2", "w-4", "w-6", "w-8", "w-12", "w-16"];
 
 const radii = ["rounded-sm", "rounded-md", "rounded-lg", "rounded-full"];
 
-const shadows = ["shadow-raised", "shadow-overlay"];
+const shadows = ["shadow-overlay"];
 
 const textSizes = [
   "text-xs",
