@@ -15,9 +15,9 @@ export function TargetPage() {
 
   if (isPending) {
     return (
-      <main className="mx-auto max-w-4xl p-6">
+      <div>
         <Spinner />
-      </main>
+      </div>
     );
   }
 
@@ -25,7 +25,7 @@ export function TargetPage() {
     const notFound =
       error instanceof ApiError && error.code === "target_not_found";
     return (
-      <main className="mx-auto flex max-w-4xl flex-col gap-4 p-6">
+      <div className="flex flex-col gap-4">
         <Alert tone="danger" title={notFound ? "Target not found" : undefined}>
           {notFound ? (
             <Link to="/targets">Back to targets</Link>
@@ -33,12 +33,12 @@ export function TargetPage() {
             "Could not load this target."
           )}
         </Alert>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className="mx-auto flex max-w-4xl flex-col gap-6 p-6">
+    <div className="flex flex-col gap-6">
       <PageHeader
         title={target.hostname}
         actions={
@@ -58,6 +58,6 @@ export function TargetPage() {
       )}
       <TargetScans target={target} />
       <DeleteTargetButton id={target.id} />
-    </main>
+    </div>
   );
 }

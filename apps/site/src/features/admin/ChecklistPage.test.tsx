@@ -62,7 +62,9 @@ describe("ChecklistPage", () => {
     renderPage();
 
     expect(
-      await screen.findByRole("heading", { name: "Page not found" }),
+      await screen.findByRole("heading", {
+        name: "We could not find that page",
+      }),
     ).toBeVisible();
     expect(requested).not.toHaveBeenCalled();
   });

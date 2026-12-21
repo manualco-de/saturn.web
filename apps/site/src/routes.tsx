@@ -5,6 +5,8 @@ import { LoginPage } from "./features/auth/LoginPage";
 import { RequireAuth } from "./features/auth/RequireAuth";
 import { SignUpPage } from "./features/auth/SignUpPage";
 import { VerifyEmailPage } from "./features/auth/VerifyEmailPage";
+import { NotFoundPage } from "./layout/NotFoundPage";
+import { PublicLayout } from "./layout/PublicLayout";
 import { ScanPage } from "./features/scans/ScanPage";
 import { AddTargetPage } from "./features/targets/AddTargetPage";
 import { TargetPage } from "./features/targets/TargetPage";
@@ -27,5 +29,9 @@ export const routes: RouteObject[] = [
         children: [{ path: "/admin/checks", element: <ChecklistPage /> }],
       },
     ],
+  },
+  {
+    element: <PublicLayout />,
+    children: [{ path: "*", element: <NotFoundPage /> }],
   },
 ];

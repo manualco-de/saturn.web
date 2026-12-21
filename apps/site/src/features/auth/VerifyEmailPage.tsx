@@ -15,7 +15,7 @@ export function VerifyEmailPage() {
   }, [token, mutate]);
 
   return (
-    <main className="mx-auto max-w-md p-6">
+    <div className="max-w-md">
       <Card>
         {isSuccess && (
           <Alert tone="success">
@@ -29,6 +29,6 @@ export function VerifyEmailPage() {
         )}
         {token && !isSuccess && !isError && <Spinner />}
       </Card>
-    </main>
+    </div>
   );
 }
