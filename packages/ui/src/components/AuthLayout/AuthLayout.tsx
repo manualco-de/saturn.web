@@ -8,19 +8,19 @@ export type AuthLayoutProps = {
   children: ReactNode;
 };
 
-function RingArt() {
+function CheckIcon() {
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 200 200"
+      viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      className="pointer-events-none absolute -bottom-24 -right-24 size-96 opacity-20"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="mt-0.5 size-4 shrink-0 text-success"
     >
-      <circle cx="100" cy="100" r="95" strokeWidth="1" />
-      <circle cx="100" cy="100" r="70" strokeWidth="1" />
-      <circle cx="100" cy="100" r="45" strokeWidth="1" />
-      <ellipse cx="100" cy="100" rx="95" ry="30" strokeWidth="1" />
+      <path d="M3 8.5l3.5 3.5L13 4.5" />
     </svg>
   );
 }
@@ -33,27 +33,26 @@ export function AuthLayout({
   children,
 }: AuthLayoutProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-canvas font-sans text-content lg:flex-row">
-      <aside className="relative overflow-hidden bg-surface-subtle px-6 py-4 text-content lg:flex lg:w-5/12 lg:flex-col lg:justify-between lg:p-12">
-        <div className="relative font-semibold">{brand}</div>
-        <div className="relative hidden lg:block">
-          <p className="text-3xl font-semibold">{tagline}</p>
-          <ul className="mt-8 space-y-4">
-            {facts.map((fact) => (
-              <li key={fact}>{fact}</li>
-            ))}
-          </ul>
-        </div>
-        <RingArt />
-      </aside>
-      <div className="flex flex-1 flex-col px-4 py-8">
-        <main className="m-auto w-full max-w-form">{children}</main>
-        {footer && (
-          <footer className="mt-8 text-center text-sm text-content-muted">
-            {footer}
-          </footer>
-        )}
+    <div className="flex min-h-screen flex-col items-center bg-canvas px-4 py-8 font-sans text-content">
+      <div className="m-auto w-full max-w-form">
+        <div className="mb-6 font-semibold">{brand}</div>
+        <main>{children}</main>
+        <hr className="my-8 border-border" />
+        <p className="text-sm text-content-muted">{tagline}</p>
+        <ul className="mt-4 space-y-2 text-sm text-content-muted">
+          {facts.map((fact) => (
+            <li key={fact} className="flex gap-2">
+              <CheckIcon />
+              {fact}
+            </li>
+          ))}
+        </ul>
       </div>
+      {footer && (
+        <footer className="mt-8 text-center text-sm text-content-muted">
+          {footer}
+        </footer>
+      )}
     </div>
   );
 }
