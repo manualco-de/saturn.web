@@ -52,7 +52,7 @@ export const inOrder =
   };
 
 export const click =
-  (role: "button" | "link", name: string): Play =>
+  (role: "button" | "link" | "checkbox", name: string): Play =>
   async (context) => {
     await userEvent.click(await page(context).findByRole(role, { name }));
   };

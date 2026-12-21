@@ -21,7 +21,7 @@ export const useTarget = (id: string) =>
     retry: false,
   });
 
-// The add-site form has no confirmation checkbox until SAT-99, which removes this.
+// The add-site page only submits once the authority checkbox is ticked.
 export const useCreateTarget = () => {
   const queryClient = useQueryClient();
   return useMutation({
