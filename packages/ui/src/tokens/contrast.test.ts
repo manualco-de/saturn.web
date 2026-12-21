@@ -58,6 +58,7 @@ const statusColours = [
   "grade-b",
   "grade-c",
   "grade-d",
+  "grade-e",
   "grade-f",
 ];
 

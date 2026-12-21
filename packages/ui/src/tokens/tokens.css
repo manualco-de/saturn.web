@@ -48,6 +48,7 @@
   --color-grade-b: light-dark(#4d7c0f, #a3e635);
   --color-grade-c: light-dark(#a16207, #facc15);
   --color-grade-d: light-dark(#c2410c, #fb923c);
+  --color-grade-e: light-dark(#be3a18, #fb7e55);
   --color-grade-f: light-dark(#b91c1c, #f87171);
 
   --spacing: 0.25rem;

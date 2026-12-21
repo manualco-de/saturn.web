@@ -22,6 +22,7 @@ const colours = [
   "bg-grade-b",
   "bg-grade-c",
   "bg-grade-d",
+  "bg-grade-e",
   "bg-grade-f",
 ];
 
