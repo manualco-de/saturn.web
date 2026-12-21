@@ -1,4 +1,4 @@
-.PHONY: install format lint types api-types test check dev build
+.PHONY: install format lint types api-types test check dev storybook build
 
 install:
 	npm ci
@@ -23,6 +23,9 @@ check: lint api-types types test
 
 dev:
 	npm run dev --workspace site
+
+storybook:
+	npm run storybook --workspace @saturn/ui
 
 build:
 	npm run build --workspace site
