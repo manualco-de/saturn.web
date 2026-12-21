@@ -11,6 +11,7 @@ export default tseslint.config(
       "**/storybook-static",
       "**/node_modules",
       "**/*.tsbuildinfo",
+      "**/mockServiceWorker.js",
       "apps/site/src/api/schema.d.ts",
     ],
   },

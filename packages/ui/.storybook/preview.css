@@ -1,0 +1,4 @@
+@import "../src/styles.css";
+
+/* The page stories are site files, so Tailwind must also read the site for class names. */
+@source "../../../apps/site/src";
