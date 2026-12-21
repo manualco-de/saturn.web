@@ -1,7 +1,14 @@
-import { Alert, Badge, PageHeader, Spinner } from "@saturn/ui";
+import {
+  Alert,
+  Badge,
+  Breadcrumbs,
+  Button,
+  PageHeader,
+  Skeleton,
+} from "@saturn/ui";
 import { Link, useParams } from "react-router-dom";
 import { ApiError } from "../../api/errors";
-import { formatDate } from "../../lib/formatDate";
+import { NotFoundContent } from "../../layout/NotFoundContent";
 import { TargetScans } from "../scans/TargetScans";
 import { DeleteTargetButton } from "./DeleteTargetButton";
 import { useTarget } from "./hooks";
@@ -9,53 +16,52 @@ import { VerificationSteps } from "./VerificationSteps";
 
 export function TargetPage() {
   const { id = "" } = useParams();
-  const { data: target, error, isPending } = useTarget(id);
+  const { data: target, error, isPending, refetch } = useTarget(id);
 
-  if (isPending) {
-    return (
-      <div>
-        <Spinner />
-      </div>
-    );
-  }
+  if (isPending) return <Skeleton lines={4} />;
 
   if (error || !target) {
-    const notFound =
-      error instanceof ApiError && error.code === "target_not_found";
+    if (error instanceof ApiError && error.code === "target_not_found") {
+      return <NotFoundContent />;
+    }
     return (
-      <div className="flex flex-col gap-4">
-        <Alert tone="danger" title={notFound ? "Target not found" : undefined}>
-          {notFound ? (
-            <Link to="/targets">Back to targets</Link>
-          ) : (
-            "Could not load this target."
-          )}
-        </Alert>
-      </div>
+      <Alert
+        tone="danger"
+        actions={
+          <Button variant="secondary" onClick={() => void refetch()}>
+            Try again
+          </Button>
+        }
+      >
+        Could not load this site.
+      </Alert>
     );
   }
 
   return (
     <div className="flex flex-col gap-6">
+      <title>{`${target.hostname} · Saturn`}</title>
       <PageHeader
+        mono
         title={target.hostname}
+        breadcrumbs={
+          <Breadcrumbs
+            items={[<Link to="/targets">Sites</Link>, target.hostname]}
+          />
+        }
         actions={
-          target.verified ? (
-            <Badge tone="success">Verified</Badge>
-          ) : (
-            <Badge tone="warning">Not verified</Badge>
-          )
+          <>
+            {target.verified ? (
+              <Badge tone="success">Verified</Badge>
+            ) : (
+              <Badge tone="warning">Not verified</Badge>
+            )}
+            <DeleteTargetButton id={target.id} hostname={target.hostname} />
+          </>
         }
       />
-      {target.verified && target.verified_at ? (
-        <Alert tone="success">
-          Ownership verified on {formatDate(target.verified_at)}.
-        </Alert>
-      ) : (
-        <VerificationSteps target={target} />
-      )}
+      <VerificationSteps target={target} />
       <TargetScans target={target} />
-      <DeleteTargetButton id={target.id} />
     </div>
   );
 }
