@@ -67,3 +67,5 @@ export {
   Breadcrumbs,
   type BreadcrumbsProps,
 } from "./components/Breadcrumbs/Breadcrumbs";
+export { Checkbox, type CheckboxProps } from "./components/Checkbox/Checkbox";
+export { TextArea, type TextAreaProps } from "./components/TextArea/TextArea";
