@@ -90,3 +90,4 @@ export {
   type DisclosureProps,
 } from "./components/Disclosure/Disclosure";
 export { Prose, type ProseProps } from "./components/Prose/Prose";
+export { Dialog, type DialogProps } from "./components/Dialog/Dialog";
