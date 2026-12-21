@@ -1,5 +1,6 @@
 import type { HTMLAttributes } from "react";
 import { cn } from "../../lib/cn";
+import { gradeLabel } from "../../lib/gradeLabel";
 import type { Grade } from "../../types";
 
 export type ScoreBadgeSize = "sm" | "lg";
@@ -34,7 +35,7 @@ export function ScoreBadge({
   return (
     <span
       role="img"
-      aria-label={`Grade ${grade}, ${score} out of 100`}
+      aria-label={gradeLabel(grade, score)}
       {...nativeProps}
       className={cn(
         "inline-flex items-baseline rounded-md border-2 bg-canvas font-bold",

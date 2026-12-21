@@ -40,6 +40,10 @@ export {
   type ScoreBadgeSize,
 } from "./components/ScoreBadge/ScoreBadge";
 export {
+  ScoreRing,
+  type ScoreRingProps,
+} from "./components/ScoreRing/ScoreRing";
+export {
   CategoryScoreBar,
   type CategoryScoreBarProps,
 } from "./components/CategoryScoreBar/CategoryScoreBar";
