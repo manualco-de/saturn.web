@@ -9,6 +9,7 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 import { ApiError } from "../../api/errors";
 import type { ScanSummary, Target } from "../../api/types";
+import { formatDateTime } from "../../lib/formatDate";
 import { useMe } from "../auth/hooks";
 import {
   isScanActive,
@@ -35,9 +36,7 @@ const columns: TableColumn<ScanSummary>[] = [
     key: "date",
     header: "Date",
     render: (scan) => (
-      <Link to={`/scans/${scan.id}`}>
-        {new Date(scan.created_at).toLocaleString("en-GB", { timeZone: "UTC" })}
-      </Link>
+      <Link to={`/scans/${scan.id}`}>{formatDateTime(scan.created_at)}</Link>
     ),
   },
   {
