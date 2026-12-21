@@ -16,6 +16,7 @@ export const Secondary: Story = { args: { variant: "secondary" } };
 export const Danger: Story = { args: { variant: "danger" } };
 export const Ghost: Story = { args: { variant: "ghost" } };
 export const Small: Story = { args: { size: "sm" } };
+export const Large: Story = { args: { size: "lg" } };
 export const Medium: Story = { args: { size: "md" } };
 export const Loading: Story = { args: { loading: true } };
 export const Disabled: Story = { args: { disabled: true } };

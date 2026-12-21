@@ -17,6 +17,7 @@ export const Disabled: Story = { args: { disabled: true } };
 export const Password: Story = {
   args: { label: "Password", type: "password" },
 };
+export const Large: Story = { args: { fieldSize: "lg" } };
 export const Mono: Story = {
   args: { label: "Hostname", type: "text", mono: true },
 };

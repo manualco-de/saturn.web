@@ -24,7 +24,7 @@ export function Switch({
       disabled={disabled}
       onClick={() => onCheckedChange(!checked)}
       className={cn(
-        "inline-flex items-center gap-2 text-sm font-medium text-content",
+        "inline-flex items-center gap-2 text-base text-content",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
         "disabled:cursor-not-allowed disabled:opacity-50",
       )}
@@ -32,14 +32,14 @@ export function Switch({
       <span
         aria-hidden="true"
         className={cn(
-          "inline-flex h-6 w-11 items-center rounded-full border border-border p-0.5",
-          checked ? "bg-primary" : "bg-surface",
+          "inline-flex h-5 w-9 items-center rounded-full p-0.5",
+          checked ? "bg-primary" : "bg-surface-strong",
         )}
       >
         <span
           className={cn(
-            "h-5 w-5 rounded-full bg-canvas border border-border transition-transform",
-            checked && "translate-x-5",
+            "h-4 w-4 rounded-full bg-primary-content transition-transform",
+            checked && "translate-x-4",
           )}
         />
       </span>

@@ -49,14 +49,26 @@ describe("Button", () => {
     expect(screen.getByRole("button")).toHaveAttribute("type", "submit");
   });
 
-  it("uses the same classes as buttonClasses", () => {
-    render(
-      <Button variant="danger" size="sm">
-        Delete
-      </Button>,
-    );
-    expect(screen.getByRole("button").className).toBe(
-      buttonClasses({ variant: "danger", size: "sm" }),
+  it("gives the lg size classes that differ from md", () => {
+    expect(buttonClasses({ size: "lg" })).not.toBe(
+      buttonClasses({ size: "md" }),
     );
   });
+
+  it.each(["primary", "secondary", "danger", "ghost"] as const)(
+    "uses the same classes as buttonClasses for %s at every size",
+    (variant) => {
+      for (const size of ["sm", "md", "lg"] as const) {
+        const { unmount } = render(
+          <Button variant={variant} size={size}>
+            Go
+          </Button>,
+        );
+        expect(screen.getByRole("button").className).toBe(
+          buttonClasses({ variant, size }),
+        );
+        unmount();
+      }
+    },
+  );
 });

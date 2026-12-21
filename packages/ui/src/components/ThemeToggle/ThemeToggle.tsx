@@ -24,7 +24,7 @@ export function ThemeToggle({ value, onChange }: ThemeToggleProps) {
     <div
       role="radiogroup"
       aria-label="Theme"
-      className="inline-flex rounded-md border border-border bg-surface p-0.5"
+      className="inline-flex rounded-md border border-border p-0.5"
     >
       {options.map(({ value: optionValue, label, icon: OptionIcon }) => {
         const checked = optionValue === value;
@@ -37,14 +37,14 @@ export function ThemeToggle({ value, onChange }: ThemeToggleProps) {
             aria-label={label}
             onClick={() => onChange(optionValue)}
             className={cn(
-              "inline-flex h-8 w-8 items-center justify-center rounded-sm",
+              "inline-flex h-7 w-7 items-center justify-center rounded-sm",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring",
               checked
-                ? "bg-primary-subtle text-primary"
+                ? "bg-surface-strong text-content"
                 : "text-content-muted hover:text-content",
             )}
           >
-            <OptionIcon aria-hidden="true" size={18} />
+            <OptionIcon aria-hidden="true" size={16} />
           </button>
         );
       })}
