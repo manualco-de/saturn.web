@@ -76,7 +76,10 @@ export function AppShell({
             Close menu
           </button>
         </header>
-        <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto p-2">
+        <nav
+          aria-label="Main"
+          className="flex flex-1 flex-col gap-0.5 overflow-y-auto p-2"
+        >
           {nav}
         </nav>
         <footer className="flex flex-col gap-3 border-t border-border p-4 text-xs text-content-muted">

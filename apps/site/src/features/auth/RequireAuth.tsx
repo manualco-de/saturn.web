@@ -1,7 +1,8 @@
-import { Alert, Button, Spinner } from "@saturn/ui";
+import { Alert, Button, Spinner, navItemClasses } from "@saturn/ui";
+import type { ReactNode } from "react";
 import {
-  Link,
   Navigate,
+  NavLink,
   Outlet,
   useLocation,
   useNavigate,
@@ -9,13 +10,30 @@ import {
 import { SiteShell } from "../../layout/SiteShell";
 import { useLogout, useMe } from "./hooks";
 
+function MainNavLink({ to, children }: { to: string; children: ReactNode }) {
+  return (
+    <NavLink
+      to={to}
+      className={({ isActive }) => navItemClasses({ current: isActive })}
+    >
+      {children}
+    </NavLink>
+  );
+}
+
 export function RequireAuth() {
   const { data: user, isPending } = useMe();
   const logout = useLogout();
   const navigate = useNavigate();
   const location = useLocation();
 
-  if (isPending) return <Spinner />;
+  if (isPending) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <Spinner />
+      </div>
+    );
+  }
   if (!user) {
     const next = encodeURIComponent(location.pathname + location.search);
     return <Navigate to={`/login?next=${next}`} replace />;
@@ -30,14 +48,14 @@ export function RequireAuth() {
     <SiteShell
       nav={
         <>
-          <Link to="/targets">Sites</Link>
-          {user.is_admin && <Link to="/admin/checks">Admin</Link>}
+          <MainNavLink to="/targets">Sites</MainNavLink>
+          {user.is_admin && <MainNavLink to="/admin/checks">Admin</MainNavLink>}
         </>
       }
       userSlot={
-        <div className="flex items-center gap-3 text-sm">
-          <span>{user.email}</span>
-          <Button variant="secondary" size="sm" onClick={signOut}>
+        <div className="flex flex-col items-start gap-2">
+          <span className="block max-w-full truncate">{user.email}</span>
+          <Button variant="ghost" size="sm" onClick={signOut}>
             Log out
           </Button>
         </div>

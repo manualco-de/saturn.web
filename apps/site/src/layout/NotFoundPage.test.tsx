@@ -62,7 +62,7 @@ describe("Not found page", () => {
 });
 
 describe("Site shell", () => {
-  it("has one main and one footer with the legal links on a signed-in page", async () => {
+  it("has one main, one main navigation and one footer with the legal links on a signed-in page", async () => {
     renderWithProviders(
       <Routes>
         <Route element={<RequireAuth />}>
@@ -74,6 +74,9 @@ describe("Site shell", () => {
 
     await screen.findByText("Sites page");
     expect(screen.getAllByRole("main")).toHaveLength(1);
+    expect(
+      screen.getByRole("navigation", { name: "Main" }),
+    ).toBeInTheDocument();
     const footer = screen.getByRole("contentinfo");
     expect(footer).toHaveTextContent(
       "Saturn is an automated scanner, not a penetration test.",
