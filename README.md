@@ -12,20 +12,30 @@ make install
 
 ## Make targets
 
-| Target         | What it does                          |
-| -------------- | ------------------------------------- |
-| `make install` | `npm ci`                              |
-| `make format`  | Format every file with Prettier       |
-| `make lint`    | ESLint and `prettier --check`         |
-| `make types`   | `tsc -b` across all packages          |
-| `make test`    | Vitest for all packages               |
-| `make check`   | lint, types, test                     |
-| `make dev`     | Start the Vite dev server             |
-| `make build`   | Build `apps/site` to `apps/site/dist` |
+| Target           | What it does                          |
+| ---------------- | ------------------------------------- |
+| `make install`   | `npm ci`                              |
+| `make format`    | Format every file with Prettier       |
+| `make lint`      | ESLint and `prettier --check`         |
+| `make types`     | `tsc -b` across all packages          |
+| `make test`      | Vitest for all packages               |
+| `make check`     | lint, types, test                     |
+| `make dev`       | Start the Vite dev server             |
+| `make storybook` | Start Storybook on port 6006          |
+| `make build`     | Build `apps/site` to `apps/site/dist` |
+
+## Local development
+
+Use two terminals:
+
+1. Start the API: `make run` in `app/api` (port 8000).
+2. Start the site: `make dev` here.
+
+The dev server proxies `/api` to `http://localhost:8000`, so cookies work as on one origin. Set `VITE_API_URL` to use another API address. The proxy is for the dev server only.
 
 ## Storybook
 
-Run these from the repo root:
+Run `make storybook`, or run these from the repo root:
 
 ```
 npm run storybook        # dev server on http://localhost:6006
