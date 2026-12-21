@@ -32,7 +32,7 @@ export function Table<Row>({
       <table className="w-full border-collapse text-sm text-content">
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>
-          <tr className="border-b border-border text-content-muted">
+          <tr className="bg-surface-sunken text-xs uppercase text-content-muted">
             {columns.map(({ key, header, align = "start" }) => (
               <th
                 key={key}
@@ -56,11 +56,14 @@ export function Table<Row>({
             </tr>
           ) : (
             rows.map((row) => (
-              <tr key={getRowKey(row)} className="border-b border-border">
+              <tr
+                key={getRowKey(row)}
+                className="border-b border-border hover:bg-surface-sunken"
+              >
                 {columns.map(({ key, render, align = "start" }) => (
                   <td
                     key={key}
-                    className={cn("px-3 py-2", alignClasses[align])}
+                    className={cn("px-3 py-3", alignClasses[align])}
                   >
                     {render(row)}
                   </td>

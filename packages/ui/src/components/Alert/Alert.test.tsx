@@ -27,4 +27,13 @@ describe("Alert", () => {
     );
     expect(screen.getByText("Heads up")).toBeInTheDocument();
   });
+
+  it("renders actions", () => {
+    render(
+      <Alert tone="info" actions={<button>Retry</button>}>
+        Failed
+      </Alert>,
+    );
+    expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
+  });
 });

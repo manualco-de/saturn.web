@@ -8,11 +8,11 @@ export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
 };
 
 const toneClasses: Record<BadgeTone, string> = {
-  neutral: "border-border text-content-muted",
-  info: "border-info text-info",
-  success: "border-success text-success",
-  warning: "border-warning text-warning",
-  danger: "border-danger text-danger",
+  neutral: "bg-surface-sunken text-content-muted",
+  info: "bg-info-subtle text-info",
+  success: "bg-success-subtle text-success",
+  warning: "bg-warning-subtle text-warning",
+  danger: "bg-danger-subtle text-danger",
 };
 
 export function Badge({
@@ -25,7 +25,7 @@ export function Badge({
     <span
       {...nativeProps}
       className={cn(
-        "inline-flex items-center rounded-full border bg-canvas px-2 py-0.5 text-xs font-medium",
+        "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium",
         toneClasses[tone],
         className,
       )}

@@ -21,3 +21,10 @@ export const WithActions: Story = {
     actions: <Button>Add target</Button>,
   },
 };
+export const WithBreadcrumbsAndMonoTitle: Story = {
+  args: {
+    title: "example.com",
+    mono: true,
+    breadcrumbs: <a href="/sites">Sites</a>,
+  },
+};

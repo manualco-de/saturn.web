@@ -1,5 +1,6 @@
-import type { HTMLAttributes } from "react";
+import { useState, type HTMLAttributes } from "react";
 import { cn } from "../../lib/cn";
+import { Button } from "../Button/Button";
 import { CopyButton } from "../CopyButton/CopyButton";
 
 export type CodeBlockProps = Omit<
@@ -10,6 +11,7 @@ export type CodeBlockProps = Omit<
   label?: string;
   copyLabel?: string;
   wrap?: boolean;
+  collapsedLines?: number;
 };
 
 export function CodeBlock({
@@ -17,14 +19,24 @@ export function CodeBlock({
   label,
   copyLabel,
   wrap = false,
+  collapsedLines,
   className,
   ...nativeProps
 }: CodeBlockProps) {
+  const [expanded, setExpanded] = useState(false);
+  const lines = value.split("\n");
+  const isCollapsible =
+    collapsedLines !== undefined && lines.length > collapsedLines;
+  const shown =
+    isCollapsible && !expanded
+      ? lines.slice(0, collapsedLines).join("\n")
+      : value;
+
   return (
     <div
       {...nativeProps}
       className={cn(
-        "flex flex-col gap-2 rounded-md border border-border bg-surface p-3 text-content",
+        "flex flex-col gap-2 rounded-md border border-border bg-surface-sunken p-3 text-content",
         className,
       )}
     >
@@ -43,8 +55,19 @@ export function CodeBlock({
           wrap ? "whitespace-pre-wrap break-words" : "overflow-x-auto",
         )}
       >
-        <code>{value}</code>
+        <code>{shown}</code>
       </pre>
+      {isCollapsible && (
+        <Button
+          variant="ghost"
+          size="sm"
+          className="self-start"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? "Show less" : "Show all"}
+        </Button>
+      )}
     </div>
   );
 }
