@@ -30,9 +30,9 @@ export function SignUpPage() {
 
   if (register.isSuccess) {
     return (
-      <main className="mx-auto max-w-md p-6">
+      <div className="max-w-md">
         <Alert tone="success">Check your inbox for a verification link</Alert>
-      </main>
+      </div>
     );
   }
 
@@ -41,7 +41,7 @@ export function SignUpPage() {
   const showGeneralError = error && !fields;
 
   return (
-    <main className="mx-auto max-w-md p-6">
+    <div className="max-w-md">
       <Card>
         <form onSubmit={submit} noValidate className="flex flex-col gap-4">
           <h1 className="text-xl font-semibold">Create your account</h1>
@@ -71,6 +71,6 @@ export function SignUpPage() {
           </p>
         </form>
       </Card>
-    </main>
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-import { Alert, AppShell, Button, Spinner } from "@saturn/ui";
+import { Alert, Button, Spinner } from "@saturn/ui";
 import {
   Link,
   Navigate,
@@ -6,6 +6,7 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
+import { SiteShell } from "../../layout/SiteShell";
 import { useLogout, useMe } from "./hooks";
 
 export function RequireAuth() {
@@ -26,11 +27,10 @@ export function RequireAuth() {
     });
 
   return (
-    <AppShell
-      brand="Saturn"
+    <SiteShell
       nav={
         <>
-          <Link to="/targets">Targets</Link>
+          <Link to="/targets">Sites</Link>
           {user.is_admin && <Link to="/admin/checks">Admin</Link>}
         </>
       }
@@ -49,6 +49,6 @@ export function RequireAuth() {
       }
     >
       <Outlet />
-    </AppShell>
+    </SiteShell>
   );
 }

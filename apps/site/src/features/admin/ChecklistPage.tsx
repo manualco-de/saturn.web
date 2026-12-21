@@ -74,7 +74,7 @@ export function ChecklistPage() {
   ];
 
   return (
-    <main className="mx-auto max-w-6xl p-6">
+    <div>
       <PageHeader
         title="Checklist"
         description={`${countByStatus(checks, "enabled")} enabled, ${countByStatus(checks, "disabled")} disabled, ${countByStatus(checks, "draft")} draft`}
@@ -95,6 +95,6 @@ export function ChecklistPage() {
           caption="Checklist"
         />
       )}
-    </main>
+    </div>
   );
 }

@@ -1,5 +1,6 @@
-import { PageHeader, Spinner } from "@saturn/ui";
+import { Spinner } from "@saturn/ui";
 import { Outlet } from "react-router-dom";
+import { NotFoundContent } from "../../layout/NotFoundContent";
 import { useMe } from "../auth/hooks";
 
 // Must be rendered inside RequireAuth, which handles signed-out visitors.
@@ -8,11 +9,7 @@ export function RequireAdmin() {
 
   if (isPending) return <Spinner />;
   if (!user?.is_admin) {
-    return (
-      <main className="mx-auto max-w-4xl p-6">
-        <PageHeader title="Page not found" />
-      </main>
-    );
+    return <NotFoundContent />;
   }
   return <Outlet />;
 }

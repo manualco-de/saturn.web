@@ -43,7 +43,7 @@ export function TargetsPage() {
   const { data: targets = [], error, isPending } = useTargets();
 
   return (
-    <main className="mx-auto max-w-4xl p-6">
+    <div>
       <PageHeader
         title="Targets"
         actions={
@@ -68,6 +68,6 @@ export function TargetsPage() {
           caption="Targets"
         />
       )}
-    </main>
+    </div>
   );
 }

@@ -11,9 +11,9 @@ export function ScanPage() {
 
   if (isPending) {
     return (
-      <main className="mx-auto max-w-4xl p-6">
+      <div>
         <Spinner />
-      </main>
+      </div>
     );
   }
 
@@ -21,7 +21,7 @@ export function ScanPage() {
     const notFound =
       error instanceof ApiError && error.code === "scan_not_found";
     return (
-      <main className="mx-auto flex max-w-4xl flex-col gap-4 p-6">
+      <div className="flex flex-col gap-4">
         <Alert tone="danger" title={notFound ? "Scan not found" : undefined}>
           {notFound ? (
             <Link to="/targets">Back to targets</Link>
@@ -29,12 +29,12 @@ export function ScanPage() {
             "Could not load this scan."
           )}
         </Alert>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className="mx-auto flex max-w-4xl flex-col gap-6 p-6">
+    <div className="flex flex-col gap-6">
       <PageHeader title={scan.hostname} />
       {isScanActive(scan.status) && (
         <div className="flex items-center gap-3">
@@ -53,6 +53,6 @@ export function ScanPage() {
         ) : (
           <ScanScore scan={scan} size="lg" />
         ))}
-    </main>
+    </div>
   );
 }

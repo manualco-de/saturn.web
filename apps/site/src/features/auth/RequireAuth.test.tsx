@@ -49,7 +49,7 @@ describe("RequireAuth", () => {
     renderGuarded();
 
     expect(await screen.findByText("Targets page")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Targets" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Sites" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Admin" })).toBeNull();
     expect(screen.getByText("owner@example.com")).toBeInTheDocument();
   });
@@ -61,7 +61,7 @@ describe("RequireAuth", () => {
     expect(
       await screen.findByRole("link", { name: "Admin" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Targets" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Sites" })).toBeInTheDocument();
   });
 
   it("shows the verify-email banner to an unverified user", async () => {

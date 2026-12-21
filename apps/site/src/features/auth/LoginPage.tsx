@@ -34,7 +34,7 @@ export function LoginPage() {
   };
 
   return (
-    <main className="mx-auto max-w-md p-6">
+    <div className="max-w-md">
       <Card>
         <form onSubmit={submit} noValidate className="flex flex-col gap-4">
           <h1 className="text-xl font-semibold">Log in</h1>
@@ -63,6 +63,6 @@ export function LoginPage() {
           </p>
         </form>
       </Card>
-    </main>
+    </div>
   );
 }
