@@ -1,6 +1,11 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { Route, Routes, useLocation } from "react-router-dom";
+import {
+  Route,
+  Routes,
+  useLocation,
+  type InitialEntry,
+} from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { mockUser } from "../../mocks/handlers/auth";
 import { server } from "../../mocks/server";
@@ -12,7 +17,7 @@ function Location() {
   return <p data-testid="location">{pathname + search}</p>;
 }
 
-const renderLogin = (route: string) =>
+const renderLogin = (route: InitialEntry) =>
   renderWithProviders(
     <Routes>
       <Route path="/login" element={<LoginPage />} />
@@ -95,7 +100,26 @@ describe("LoginPage", () => {
     submit();
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Too many attempts. Try again later.",
+      "Too many attempts. Try again in a few minutes.",
+    );
+  });
+
+  it("links to forgot password and sign up", () => {
+    renderLogin("/login");
+
+    expect(
+      screen.getByRole("link", { name: "Forgot password?" }),
+    ).toHaveAttribute("href", "/forgot-password");
+    expect(
+      screen.getByRole("link", { name: "Create an account" }),
+    ).toHaveAttribute("href", "/signup");
+  });
+
+  it("shows the success notice after a password reset", () => {
+    renderLogin({ pathname: "/login", state: { passwordReset: true } });
+
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Your password was changed. Log in with the new one.",
     );
   });
 });

@@ -1,9 +1,9 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render } from "@testing-library/react";
 import type { ReactElement } from "react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, type InitialEntry } from "react-router-dom";
 
-type Options = { route?: string };
+type Options = { route?: InitialEntry };
 
 export const renderWithProviders = (
   ui: ReactElement,
