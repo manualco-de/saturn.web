@@ -23,6 +23,17 @@ make install
 | `make dev`     | Start the Vite dev server             |
 | `make build`   | Build `apps/site` to `apps/site/dist` |
 
+## Storybook
+
+Run these from the repo root:
+
+```
+npm run storybook        # dev server on http://localhost:6006
+npm run build-storybook  # static build
+```
+
+They run the scripts of the same name in `packages/ui`.
+
 ## Layout
 
 - `packages/ui` (`@saturn/ui`): the design system; presentational components only.
