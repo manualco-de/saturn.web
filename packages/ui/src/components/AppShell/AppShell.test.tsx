@@ -37,4 +37,15 @@ describe("AppShell", () => {
     );
     expect(screen.queryByText("Verify your email")).not.toBeInTheDocument();
   });
+
+  it("renders without nav, and puts the footer in a contentinfo landmark", () => {
+    render(
+      <AppShell brand="Saturn" userSlot={null} footer={<p>Terms</p>}>
+        Page content
+      </AppShell>,
+    );
+    expect(
+      within(screen.getByRole("contentinfo")).getByText("Terms"),
+    ).toBeInTheDocument();
+  });
 });
